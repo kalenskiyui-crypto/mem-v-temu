@@ -104,7 +104,7 @@ button.fl:hover .fc{border-color:#2B7DE0}
 #hand{grid-template-columns:repeat(3,1fr);gap:8px}.hc{border-width:3px;border-radius:12px}.top{padding:8px 10px;gap:6px}#table{padding:14px 12px 20px;gap:16px}.dock{padding:8px 10px calc(10px + env(safe-area-inset-bottom))}#sit{padding:18px 20px}.chip b{max-width:84px}#msg{font-size:16px}.btn{font-size:17px;padding:10px 18px}.pc{width:min(var(--w,250px),calc(50% - 8px))}.panel{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<main id="home"><div class="hw"><div><h1>Мем<br>в тему</h1><p style="font-size:20px;margin-top:16px;max-width:420px">Ведущий тянет ситуацию, остальные кидают мемы. Чей смешнее, тому очко.</p><div class="fan" id="fan"></div></div>
+<main id="home"><div class="hw"><div><h1>Мем<br>в тему</h1><p style="font-size:20px;margin-top:16px;max-width:420px">Ведущий тянет ситуацию, остальные кидают мемы. Чей смешнее, тому очко.</p><div class="fan" id="fan"></div><p class="mut" style="font-size:13px;margin-top:8px">Гифки и картинки: GIPHY, Imgflip, Memegen.link</p></div>
 <form class="panel" id="joinf"><label class="lbl" for="nm">Как тебя зовут?</label><input type="text" id="nm" maxlength="14" autocomplete="off" placeholder="Имя"><p id="err" role="alert" style="color:#B3261E;margin-top:6px"></p>
 <div class="lbl" style="margin-top:16px">Кто ты сегодня?</div><div class="avs" id="avs"></div>
 <div id="invited" hidden><button class="btn" style="width:100%">Войти в комнату</button><p class="mut" style="margin-top:14px;text-align:center"><button type="button" id="own" style="text-decoration:underline;font-weight:800">Создать свою комнату</button></p></div>
@@ -223,7 +223,7 @@ class Server{
   else if(boss){
    if(a.k==='set'&&s.ph==='lobby'){if([5,10,15].includes(a.target))s.target=a.target;if(a.mode==='one'||a.mode==='turn')s.mode=a.mode;if(typeof a.own==='boolean')s.own=a.own&&s.pics.length>=this.need();if(Array.isArray(a.cards))s.cards=a.cards.map(x=>String(x).trim().slice(0,140)).filter(Boolean).slice(0,200)}
    else if(a.k==='pics'&&s.ph==='lobby'){s.pics=a.pics.slice(0,80);if(s.pics.length<this.need())s.own=false}
-   else if(a.k==='start'&&(s.ph==='lobby'||s.ph==='over')&&s.players.length>=3){if(s.pics.length<this.need())s.own=false;this.start()}
+   else if(a.k==='start'&&(s.ph==='lobby'||s.ph==='over')&&s.players.length>=2){if(s.pics.length<this.need())s.own=false;this.start()}
    else if(a.k==='lobby'){s.ph='lobby';s.players.forEach(q=>{q.hand=[];q.score=0});s.plays=[];s.sit='';s.win=0}
    else if(a.k==='judge'&&s.ph!=='lobby'&&s.ph!=='over'&&s.players.some(q=>q.id===a.id)){if(s.ph==='result'){s.judge=a.id;s.mode==='turn'&&(s.mode='one');this.deal()}else this.redo(a.id)}
    else if(a.k==='kick'){const q=s.players.find(x=>x.id===a.id);if(q&&q!==p){s.players=s.players.filter(x=>x!==q);s.ban.push(q.sid);this.out(q.sid,{t:'gone',why:'Создатель убрал тебя из комнаты.'});s.plays=s.ph==='result'||s.ph==='over'?s.plays:s.plays.filter(x=>x.by!==q.id);
@@ -232,7 +232,7 @@ class Server{
 }
 
 /* ---------- картинки ---------- */
-const urls={};for(const k of BASE){const t=k[0],n=k.slice(2);urls[k]=t==='m'?`https://api.memegen.link/images/${n}.jpg`:`https://i.imgflip.com/${n}`+(t==='g'?'.mp4':n.includes('.')?'':'.jpg')}
+const urls={};for(const k of BASE){const t=k[0],n=k.slice(2);urls[k]=t==='y'?`https://i.giphy.com/media/${n}/giphy.mp4`:t==='m'?`https://api.memegen.link/images/${n}.jpg`:`https://i.imgflip.com/${n}`+(t==='g'?'.mp4':n.includes('.')?'':'.jpg')}
 const pics={}; // свои мемы: id -> base64
 const dbp=new Promise(r=>{try{const q=indexedDB.open('mvt',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const dbPut=async(k,v)=>{const d=await dbp;if(d)try{d.transaction('p','readwrite').objectStore('p').put(v,k)}catch(e){}};
@@ -240,7 +240,7 @@ const dbGet=async k=>{const d=await dbp;return d&&new Promise(r=>{const q=d.tran
 function addPic(id,d){if(pics[id])return;pics[id]=d;urls[id]=URL.createObjectURL(new Blob([b64u8(d)],{type:'image/jpeg'}));document.querySelectorAll('img[data-m="'+id+'"]').forEach(i=>i.src=urls[id])}
 async function shrink(file){const im=await createImageBitmap(file),W=480,H=360,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);const k=Math.min(W/im.width,H/im.height);x.imageSmoothingQuality='high';x.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k);
  let q=.8,u;do{u=c.toDataURL('image/jpeg',q).split(',')[1];q-=.12}while(u.length>42000&&q>.2);return u}
-const pic=(m,alt='мем',c='')=>m[0]==='g'?`<video class="${c}" data-m="${esc(m)}" src="${urls[m]}" muted autoplay loop playsinline disablepictureinpicture aria-label="${alt}"></video>`:`<img class="${c}" data-m="${esc(m)}" src="${urls[m]||''}" alt="${alt}" draggable="false">`;
+const pic=(m,alt='мем',c='')=>(m[0]==='g'||m[0]==='y')?`<video class="${c}" data-m="${esc(m)}" src="${urls[m]}" muted autoplay loop playsinline disablepictureinpicture aria-label="${alt}"></video>`:`<img class="${c}" data-m="${esc(m)}" src="${urls[m]||''}" alt="${alt}" draggable="false">`;
 /* картинка из базы не загрузилась: две повторные попытки, потом меняем карту */
 const dead=new Set();document.addEventListener('error',e=>{const t=e.target,m=t.dataset&&t.dataset.m;if(!m||!BASE.includes(m))return;const n=t._n=(t._n||0)+1;
  if(n<3)setTimeout(()=>{t.src=urls[m]+'?r='+n},900*n);else if(V&&V.hand.includes(m)&&!dead.has(m)&&dead.size<12){dead.add(m);act({k:'bad',m})}},true);
@@ -339,7 +339,7 @@ function lobby(){const b=V.boss,L=$('#lobby'),n=V.players.length,ta=$('#own-card
  if(!L.firstChild)L.innerHTML='<div class="lw"><section class="panel" id="l1"></section><section class="panel" id="l2"></section></div>';
  setH($('#l1'),`<h2>${local?'Код комнаты':'Зови друзей'}</h2><div class="link"><input type="text" readonly value="${esc(s)}" aria-label="Ссылка на комнату" id="lnk"><button class="btn s" data-a="copy">Копировать</button></div><p class="mut">${local?'Игра открыта из файла. Отправь друзьям этот файл и код комнаты.':'Кто открыл ссылку, тот в комнате.'}</p>
  <h2 style="margin-top:20px">Игроки: ${n}</h2>${V.players.map(p=>`<div class="pl ${p.on?'':'off'}">${avi(p.av)}<span>${esc(p.name)}${p.id===V.me?' (ты)':''}</span>${p===V.players[0]?'<span class="tag">создатель</span>':b?`<button class="ic x" data-kick="${p.id}">Убрать</button>`:''}</div>`).join('')}
- <div style="margin-top:18px">${b?`<button class="btn" style="width:100%" data-a="start" ${n<3?'disabled':''}>${n<3?'Нужно хотя бы трое':'Начать игру'}</button>`:'<p>Ждём, пока создатель начнёт игру.</p>'}</div>`);
+ <div style="margin-top:18px">${b?`<button class="btn" style="width:100%" data-a="start" ${n<2?'disabled':''}>${n<2?'Нужен хотя бы ещё один':'Начать игру'}</button>`:'<p>Ждём, пока создатель начнёт игру.</p>'}</div>`);
  setH($('#l2'),`<h2>Правила</h2><p class="mut" style="margin:6px 0 16px">Ведущий выбирается случайно и тянет ситуации. У остальных по 6 мемов: кидаешь один, ведущий выбирает лучший.</p>
  <div class="lbl">Играем до</div><div class="seg">${seg('target',5,'5 очков')+seg('target',10,'10 очков')+seg('target',15,'15 очков')}</div>
  <div class="lbl">Ведущий</div><div class="seg">${seg('mode','one','Один на всю игру')+seg('mode','turn','Меняется по кругу')}</div>
