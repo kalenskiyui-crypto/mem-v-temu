@@ -21,3 +21,5 @@
 После правок запусти `python3 build.py`, он пересоберёт `index.html`.
 
 Список популярных гифок GIPHY взят из набора [gif-reply](https://github.com/xingyaoww/gif-reply) (Wang, Jurgens, 2021).
+
+Шрифты: Dela Gothic One и Inter (лицензия SIL OFL).
