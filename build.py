@@ -24,7 +24,7 @@ for mark, value in {
     "/*W2*/": data("w2.webp", "image/webp"),
     "/*FONTS*/": (src / "fonts.css").read_text("utf-8"),
     "/*BASE*/[]": json.dumps(base),
-    "/*AVS*/[]": json.dumps(json.loads((src / "avatars.json").read_text("utf-8"))),
+    "/*AVI*/": data("avatars.webp", "image/webp"),
     "/*UI*/{}": json.dumps(json.loads((src / "ui.json").read_text("utf-8")), ensure_ascii=False),
     "/*CARDS*/[]": json.dumps(cards, ensure_ascii=False),
 }.items():
