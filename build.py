@@ -12,6 +12,8 @@ assert len({len(v) for v in cards.values()}) == 1, "В трёх файлах car
 html = (src / "index.src.html").read_text("utf-8")
 data = lambda f, t: f"data:{t};base64," + base64.b64encode((src / f).read_bytes()).decode()
 for mark, value in {
+    "/*ROAD*/": (src / "road.js").read_text("utf-8"),
+    "/*ROADUI*/": (src / "road.ui.js").read_text("utf-8"),
     "/*NAMES*/{}": json.dumps(json.loads((src / "names.json").read_text("utf-8")), ensure_ascii=False),
     "/*GR*/": data("grass.webp", "image/webp"),
     "/*SL*/": data("slot.webp", "image/webp"),
