@@ -199,16 +199,17 @@ button.fl:not([disabled]):hover .card{box-shadow:0 0 0 4px #fff,var(--sh)}
 #hand .hc.sel .card{box-shadow:0 0 0 4px var(--y),0 0 0 7px var(--ink)}}
 @media(max-width:820px) and (max-height:480px){:root{--cw:clamp(72px,calc((100dvh - 230px)/1.334),150px)}#hand.fan,#hand.row{height:calc(var(--cw)*1.334 + 42px)}#hand #hs,#hand.row #hs{grid-template-rows:auto}#msg{height:20px}}
 @media(max-width:820px) and (prefers-reduced-motion:reduce){#hand.up #hs{visibility:visible}}
+#home:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100dvh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}#home .hw{margin:auto 0}#home .crd{margin:22px 0 0;text-align:center;flex:none}
 </style></head><body>
 <div class="tools" id="tools1"></div>
-<main id="home"><div class="hw"><div class="hero"><h1 id="ttl" aria-label="Meme Master"></h1><p class="sub" data-t="Ведущий тянет ситуацию, остальные кидают мемы. Чей смешнее, тому очко."></p><div id="fan"></div><p class="crd" data-t="Гифки и картинки: GIPHY, Imgflip, Memegen.link"></p></div>
+<main id="home"><div class="hw"><div class="hero"><h1 id="ttl" aria-label="Meme Master"></h1><p class="sub" data-t="Ведущий тянет ситуацию, остальные кидают мемы. Чей смешнее, тому очко."></p><div id="fan"></div></div>
 <form class="panel" id="joinf"><label class="ttl" for="nm" data-t="Как тебя зовут?"></label><input type="text" id="nm" maxlength="14" autocomplete="off" data-ph="Имя"><p id="err" role="alert"></p>
 <div class="ttl" style="margin-top:28px" data-t="Кто ты сегодня?"></div><div class="pick" id="pick" role="group"><button type="button" class="ar" id="avl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><div class="stage" id="stage"></div><button type="button" class="ar" id="avr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
 <div id="invited" hidden><button class="btn big1" data-t="Войти в комнату"></button><p class="mut" style="margin-top:18px;text-align:center"><button type="button" id="own" style="text-decoration:underline;font-weight:700" data-t="Создать свою комнату"></button></p></div>
 <div id="fresh"><button type="button" class="btn big1" id="create" data-t="Создать комнату"></button>
 <div class="code"><label class="ttl" for="cd" data-t="Есть код комнаты?"></label><div class="link" style="margin:0"><input type="text" id="cd" autocomplete="off" data-ph="Код или ссылка"><button class="btn w s" data-t="Войти"></button></div></div></div>
 <a id="chr" hidden data-t="Цвета тёмные? Открой в Chrome"></a>
-</form></div></main>
+</form></div><p class="crd" data-t="Гифки и картинки: GIPHY, Imgflip, Memegen.link"></p></main>
 <main id="lobby" hidden></main>
 <main id="game" hidden><div class="top"><div id="strip"></div><div class="tools" id="tools2"></div></div>
 <div id="table"><div id="mw"><div id="mid"></div><div id="pile" hidden></div></div><div id="plays"></div></div>
