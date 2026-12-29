@@ -1,4 +1,5 @@
 """Собирает src/ в один файл index.html. Запуск: python3 build.py"""
+import hashlib
 import json
 from pathlib import Path
 
@@ -14,5 +15,8 @@ for mark, value in {
     "/*CARDS*/[]": json.dumps(cards, ensure_ascii=False),
 }.items():
     html = html.replace(mark, value)
+ver = hashlib.sha256(html.encode()).hexdigest()[:8]
+html = html.replace("/*VER*/", ver)
+(src.parent / "version.txt").write_text(ver)
 (src.parent / "index.html").write_text(html, "utf-8")
 print(f"Готово: {len(base)} мемов, {len(cards)} ситуаций")

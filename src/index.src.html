@@ -367,6 +367,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,#pop,#lnk
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#pop').hidden=true});
 document.addEventListener('change',e=>{if(e.target.id==='up'){files(e.target.files);e.target.value=''}});
 const sndl=()=>$('#snd').textContent=mute?'Звук выкл':'Звук вкл';sndl();
+/* если браузер показал старую копию из памяти, сами переходим на свежую */
+const VER='/*VER*/';
+if(!local)fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^[0-9a-f]{8}$/.test(t)&&t!==VER&&!joined&&!location.search.includes('v='+t))location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{});
 /* старт */
 $('#nm').value=name;$('#avs').innerHTML=AVS.map((a,i)=>`<button type="button" data-av="${i}" aria-label="Аватар ${i+1}">${avi(i)}</button>`).join('');
 const mark=()=>document.querySelectorAll('[data-av]').forEach(b=>{b.classList.toggle('on',+b.dataset.av===av);b.setAttribute('aria-pressed',+b.dataset.av===av)});mark();
