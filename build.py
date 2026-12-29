@@ -18,6 +18,7 @@ for mark, value in {
     "/*ENV*/''": "'" + data("env.webp", "image/webp") + "'",
     "/*RSP*/": data("road.webp", "image/webp"),
     "/*RIT*/": data("items.webp", "image/webp"),
+    "/*ELV*/": data("elves.webp", "image/webp"),
     "/*NAMES*/{}": json.dumps(json.loads((src / "names.json").read_text("utf-8")), ensure_ascii=False),
     "/*GR*/": data("grass.webp", "image/webp"),
     "/*SL*/": data("slot.webp", "image/webp"),
