@@ -198,7 +198,10 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const AB='abcdefghjkmnpqrstuvwxyz23456789',rid=n=>Array.from({length:n},()=>AB[rnd(AB.length)]).join('');
-const store={get(k){try{return JSON.parse(localStorage.getItem('mvt2:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('mvt2:'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem('mvt2:'+k))}catch(e){return null}},set(k,v){const w=()=>localStorage.setItem('mvt2:'+k,JSON.stringify(v));try{w()}catch(e){/* место кончилось: убираем старые комнаты и пробуем ещё раз */try{Object.keys(localStorage).filter(x=>x.startsWith('mvt2:room:')&&x!=='mvt2:'+k&&x!=='mvt2:room:'+code).forEach(x=>localStorage.removeItem(x));w()}catch(e){}}}};
+/* кто я: имя и аватарка лежат в localStorage и копией в cookie на год; пустое имя старое не затирает */
+const me={get(){let c=null;try{c=JSON.parse(decodeURIComponent((document.cookie.match(/(?:^|; )mm_me=([^;]*)/)||[])[1]||'null'))}catch(e){}const a=store.get('av2')??(c&&c.a);return{n:String(store.get('name')||(c&&c.n)||'').slice(0,14),a:Number.isInteger(a)&&a>=0?a:null}},
+ set(n,a){n=(n||'').trim();if(n)store.set('name',n);else n=me.get().n;store.set('av2',a);try{document.cookie='mm_me='+encodeURIComponent(JSON.stringify({n,a}))+';max-age=31536000;path=/;samesite=lax'}catch(e){}}};
 const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 /* фоновые таймеры: обычные таймеры браузер тормозит в скрытой вкладке, воркер нет */
 const ticks=[],tick=f=>ticks.push(f);{let last=0;const go=()=>{const n=Date.now();if(n-last<900)return;last=n;ticks.forEach(f=>{try{f()}catch(e){console.error(e)}})};setInterval(go,1000);try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'])));w.onmessage=go}catch(e){}}
@@ -370,7 +373,7 @@ function beep(fs,d=.09,ty='triangle'){if(mute)return;try{ac=ac||new AudioContext
 function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d');c.hidden=false;const W=c.width=innerWidth,H=c.height=innerHeight,C=['#FFE45C','#F7B8E0','#B3DAF8','#FFB595','#fff'],a=Array.from({length:n},()=>({x:Math.random()*W,y:-Math.random()*H*.6,v:3+Math.random()*4,s:7+Math.random()*9,r:Math.random()*6,c:C[rnd(5)]}));let f=0;const go=()=>{x.clearRect(0,0,W,H);for(const p of a){p.y+=p.v;p.r+=.1;x.save();x.translate(p.x+Math.sin(p.r)*14,p.y);x.rotate(p.r);x.fillStyle=p.c;x.strokeStyle='#2B1D2E';x.lineWidth=1.5;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.strokeRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}if(++f<190)requestAnimationFrame(go);else c.hidden=true};go()}
 
 /* ---------- клиент ---------- */
-let net,srv,V=null,code='',sid='',name=store.get('name')||'',av=(store.get('av2')??rnd(AVS.length))%AVS.length,pend=[],aid=0,sel=null,joined=false,t0=0,lastHi=0,lastView=0,gone='';
+let net,srv,V=null,code='',sid='',name=me.get().n,av=(me.get().a??rnd(AVS.length))%AVS.length,pend=[],aid=0,sel=null,joined=false,t0=0,lastHi=0,lastView=0,gone='';
 const local=!/^https?:$/.test(location.protocol);let framed=false;try{framed=self!==top}catch(e){framed=true}
 const share=()=>local?code:location.href.split('#')[0]+'#'+code;
 function toSrv(o){if(srv)queueMicrotask(()=>srv.recv(o));else if(net)net.send('s',o)}
@@ -404,7 +407,7 @@ function status(){let m='';if(joined){if(net&&!net.up)m=Date.now()-t0<5000?'':fr
 async function enter(c,create){try{await enter2(c,create)}catch(e){console.error(e);$('#err').textContent=T('Не получилось: {0}',e&&e.message||e)}}
 async function enter2(c,create){if(joined)return;$('#err').textContent='';
  name=$('#nm').value.trim();if(!name){$('#err').textContent=T('Сначала напиши имя.');$('#nm').focus();return}
- store.set('name',name);store.set('av2',av);code=c;
+ me.set(name,av);code=c;
  if(navigator.locks){const free=await new Promise(r=>{const c1=new AbortController(),t=setTimeout(()=>c1.abort(),2500);navigator.locks.request('mvt:'+code,{signal:c1.signal},()=>{clearTimeout(t);r(true);return new Promise(()=>{})}).catch(e=>{clearTimeout(t);r(e&&e.name!=='AbortError')})}).catch(()=>true);if(!free){$('#err').textContent=T('Эта комната уже открыта у тебя в другой вкладке.');return}}
  sid=store.get('sid:'+code)||rid(16);store.set('sid:'+code,sid);
  const boss=create||!!store.get('room:'+code);joined=true;gone='';t0=Date.now();
@@ -548,10 +551,10 @@ const VER='/*VER*/';
 const fresh=local?Promise.resolve():fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^[0-9a-f]{8}$/.test(t)&&t!==VER&&!joined&&!location.search.includes('v='+t)){location.replace(location.pathname+'?v='+t+location.hash);return true}}).catch(()=>{});
 /* старт */
 $('#ttl').innerHTML=jig('Meme')+'<br>'+jig('Master');
-$('#nm').value=name;$('#nm').addEventListener('input',()=>store.set('name',$('#nm').value.trim()));
+$('#nm').value=name;me.set(name,av);$('#nm').addEventListener('input',()=>me.set($('#nm').value,av));
 /* аватарка: одна большая, листаем стрелками, пальцем или клавишами */
 const showAv=d=>{$('#stage').innerHTML=avi(av,d>0?'r':d<0?'l':'n')+`<span class="cnt">${av+1} / ${AVS.length}</span>`;for(const k of [1,2,-1]){const i=new Image();i.src=(/src="([^"]+)"/.exec(avi((av+k+AVS.length)%AVS.length,'n'))||[])[1]}};
-const turn=d=>{av=(av+d+AVS.length)%AVS.length;store.set('av2',av);showAv(d);beep([d>0?520:440],.05)};
+const turn=d=>{av=(av+d+AVS.length)%AVS.length;me.set($('#nm').value,av);showAv(d);beep([d>0?520:440],.05)};
 $('#avl').onclick=()=>turn(-1);$('#avr').onclick=()=>turn(1);showAv(0);
 {let x0=null;$('#stage').addEventListener('pointerdown',e=>{x0=e.clientX});addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>28)turn(d<0?1:-1)});
  document.addEventListener('keydown',e=>{if($('#home').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)})}
