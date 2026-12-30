@@ -255,7 +255,7 @@ h1.lg{font-size:clamp(46px,6.4vw,86px)}
 <main id="road" hidden><canvas id="rsc" aria-hidden="true"></canvas><div class="top"><button type="button" class="logo in" data-home="1"></button><div id="strip3"></div><div class="tools" id="tools3"></div></div><div id="rev"></div><div id="rw"><div id="rb"></div></div><div id="rdock"><div id="rm"></div><div id="rh"></div><div id="ra"></div></div></main>
 <div id="over" class="ov" hidden></div><div id="pop" class="ov" hidden></div><div id="net" role="status" hidden></div><canvas id="cf" hidden></canvas>
 <script>
-const BASE=/*BASE*/[],AVS=Array(30).fill(0),UI=/*UI*/{},CARDS=/*CARDS*/[],NAMES=/*NAMES*/{};
+const BASE=/*BASE*/[],AVS=Array(35).fill(0),UI=/*UI*/{},CARDS=/*CARDS*/[],NAMES=/*NAMES*/{};
 </script>
 <script>
 'use strict';
@@ -492,7 +492,7 @@ setInterval(()=>{const e=$('#tm');if(!e||!V)return;const on=V.ph==='play'&&dl>0,
 /* ---------- экраны ---------- */
 const P=id=>V.players.find(p=>p.id===id)||{name:T('Игрок'),av:0,score:0};
 /* аватарка: кусочек мема, вырезанный по кругу */
-const avi=(a,big='')=>{a%=AVS.length;const z=big?1.03:1.14,o=(z-1)/2,p=(k,n)=>((k*z+o)/(n*z-1)*100).toFixed(2)+'%';return `<span class="av ${big}"><i style="background-size:${600*z}% ${500*z}%;background-position:${p(a%6,6)} ${p(a/6|0,5)}"></i></span>`};
+const avi=(a,big='')=>{a%=AVS.length;const z=big?1.03:1.14,o=(z-1)/2,p=(k,n)=>((k*z+o)/(n*z-1)*100).toFixed(2)+'%';return `<span class="av ${big}"><i style="background-size:${700*z}% ${500*z}%;background-position:${p(a%7,7)} ${p(a/7|0,5)}"></i></span>`};
 const phone=matchMedia('(max-width:820px)');
 const setH=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
 function render(){
