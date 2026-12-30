@@ -135,6 +135,8 @@ button.fl:not([disabled]):hover .card{box-shadow:0 0 0 4px #fff,var(--sh)}
 .dock:has(#hand:not([hidden])) .bar{background:#5b332a url(/*W2*/) center/1000px 300px;box-shadow:0 -5px 10px rgba(30,8,2,.5),inset 0 3px 0 rgba(255,205,160,.22)}
 .dock .btn{font-size:21px;padding:14px 46px;border-radius:18px}.dock .btn{width:min(400px,88vw);padding-left:12px!important;padding-right:12px!important;white-space:nowrap}
 .panel .bar,.ov .bar{color:inherit}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,#l2 p{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}#l2 p{cursor:text}img,video{-webkit-user-drag:none}
+.two{display:flex;gap:10px;justify-content:center;width:100%}.two .btn{min-width:0}
 #msg{position:absolute;left:50%;bottom:calc(100% + var(--mb,12px));transform:translateX(-50%);width:max-content;max-width:94vw;font:400 clamp(17px,1.9vw,25px)/1.2 var(--f);text-align:center;text-wrap:balance;color:#fff;-webkit-text-stroke:6px #23401a;paint-order:stroke fill;pointer-events:none}
 .dock:has(#hand:not([hidden])){--mb:calc(var(--cw)*.17 + 15px)}
 :root{--cw:min(16.6vw,18vh,205px)}
@@ -225,7 +227,7 @@ button.fl:not([disabled]):hover .card{box-shadow:0 0 0 4px #fff,var(--sh)}
 .rend .rk .ef{width:44px;height:44px;flex:none}.rk.gd,.rk.gd:first-child{background:#D7F0C6}.rend .rk.bad:first-child{background:#FFC9C2}
 .gname{font-size:34px;margin-bottom:16px}
 .eart{width:min(172px,14.5vw);flex:none}.eart .rcn{height:44px;font-size:10cqw}.eart:nth-child(1){transform:rotate(-8deg)}.eart:nth-child(2){transform:translateY(-10px) rotate(2deg);margin-left:-20px;z-index:1}.eart:nth-child(3){transform:translateY(6px) rotate(10deg);margin-left:-20px}
-@media(max-width:820px){#rev{padding:7px 8px 0;gap:8px;min-height:42px}.rd{min-width:0;padding:4px 8px 4px 4px;font-size:11px}.rd b{min-width:27px;padding:6px 4px;font-size:13px}.re{font-size:13px}.rtm{width:42px;height:34px;font-size:17px;margin-left:0}#rw{padding:5px}:root{--rcw:min(78px,11vh)}#rh{gap:6px}.rc{padding:4px 4px 0;border-radius:10px}.rcn{height:19px}#rtray{width:100%;padding:12px 8px 12px;border-radius:18px 18px 0 0}.rwho{gap:7px}.rwho button{width:calc(25% - 6px);max-width:86px;font-size:12px;padding:6px 3px}#rdock{gap:7px;padding:6px 10px calc(13px + env(safe-area-inset-bottom))}#rm{font-size:13px;height:30px}#ra{gap:9px}#ra .btn{font-size:15px;padding:11px 6px}.rrole{width:48px}.chip .rl{width:25px;height:25px;left:-3px;top:-3px;border-width:1.5px}.gname{font-size:28px}}
+@media(max-width:820px){#rev{padding:7px 8px 0;gap:8px;min-height:42px}.rd{min-width:0;padding:4px 8px 4px 4px;font-size:11px}.rd b{min-width:27px;padding:6px 4px;font-size:13px}.re{font-size:13px}.rtm{width:42px;height:34px;font-size:17px;margin-left:0}#rw{padding:5px}:root{--rcw:min(78px,11vh)}#rh{gap:6px}.rc{padding:4px 4px 0;border-radius:10px}.rcn{height:19px}.two .btn{flex:1 1 0;font-size:13px;letter-spacing:-.01em;padding-left:4px;padding-right:4px}.two .btn.w{flex-grow:1.5}#rtray{width:100%;padding:12px 8px 12px;border-radius:18px 18px 0 0}.rwho{gap:7px}.rwho button{width:calc(25% - 6px);max-width:86px;font-size:12px;padding:6px 3px}#rdock{gap:7px;padding:6px 10px calc(13px + env(safe-area-inset-bottom))}#rm{font-size:13px;height:30px}#ra{gap:9px}#ra .btn{font-size:15px;padding:11px 6px}.rrole{width:48px}.chip .rl{width:25px;height:25px;left:-3px;top:-3px;border-width:1.5px}.gname{font-size:28px}}
 #strip3 .chip small{min-width:56px}#strip3 .chip b{max-width:92px}@media(min-width:821px){#strip3 .chip .av{width:42px;height:42px}#joinf{padding:26px 36px 28px}.pick{margin-bottom:24px}#joinf .code{margin-top:24px}}
 #hub:not([hidden]){min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 18px 40px;text-align:center}#hub h1{font-size:clamp(44px,7.4vw,100px)}#hub .sub{margin-top:28px}
 #tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:44px;width:100%;max-width:1160px}
@@ -393,6 +395,8 @@ class Server{
   else if(a.k==='force'&&j&&s.ph==='play'&&s.plays.length)this.open();
   else if(a.k==='flip'&&j&&s.ph==='reveal'){const x=s.plays.find(y=>y.k===a.c);if(x)x.open=true}
   else if(a.k==='pick'&&j&&s.ph==='reveal'&&s.plays.every(x=>x.open)){const x=s.plays.find(y=>y.k===a.c);if(x){const w=s.players.find(q=>q.id===x.by);s.win=x.by;s.ph='result';s.gain=(s.bon||[]).includes(x.m)?2:1;if(w)w.score+=s.gain;if(this.last()){if(w&&s.gain>1&&w.hand.length)w.hand.splice(rnd(w.hand.length),1);if(s.deck<this.takers().length)s.ph='over'}else if(w&&w.score>=s.target)s.ph='over'}}
+  /* ведущему не подошёл ни один мем: очко никому, а в игре «на проигравшего» никто не сбрасывает */
+  else if(a.k==='none'&&j&&s.ph==='reveal'&&a.r===s.round&&s.plays.length&&s.plays.every(x=>x.open)){s.win=0;s.gain=1;s.ph=this.last()&&s.deck<this.takers().length?'over':'result'}
   else if(a.k==='leave'&&!boss)this.drop(p);
   else if(boss){
    if(a.k==='set'&&s.ph==='lobby'){if([0,20,40,60].includes(a.rlim))s.rlim=a.rlim;if(a.game==='pts'||a.game==='last')s.game=a.game;if([6,10,15].includes(a.len))s.len=a.len;if([5,10,20,30].includes(a.target))s.target=a.target;if([0,15,30].includes(a.lim))s.lim=a.lim;if(a.mode==='one'||a.mode==='turn')s.mode=a.mode;if(typeof a.bonus==='boolean')s.bonus=a.bonus;if(typeof a.own==='boolean')s.own=a.own&&s.pics.length>=this.need();if(Array.isArray(a.cards))s.cards=a.cards.map(x=>String(x).trim().slice(0,140)).filter(Boolean).slice(0,200)}
@@ -439,6 +443,12 @@ const dead=new Set();document.addEventListener('error',e=>{const t=e.target,m=t.
 
 /* ---------- звук и конфетти ---------- */
 let ac,mute=!!store.get('mute');
+/* грустный тромбон «уа-уа-уа-уааа»: каждая нота ниже прошлой, фильтр открывается и закрывается, последняя дрожит и сползает */
+function sad(c,t0){const out=c.createGain(),cp=c.createDynamicsCompressor();out.gain.value=.3;out.connect(cp).connect(c.destination);let t=t0;[[311,.36],[293.7,.36],[277.2,.36],[261.6,1.5]].forEach(([f,d],i)=>{const L=i===3,g=c.createGain(),w=c.createBiquadFilter(),b=c.createBiquadFilter();w.type='lowpass';w.Q.value=5;b.type='peaking';b.frequency.value=620;b.gain.value=5;
+  w.frequency.setValueAtTime(320,t);w.frequency.linearRampToValueAtTime(1750,t+Math.min(.16,d*.45));w.frequency.linearRampToValueAtTime(L?900:380,t+d*.95);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.8,t+.05);g.gain.setValueAtTime(.8,t+d*.62);g.gain.linearRampToValueAtTime(0,t+d*.97);
+  for(const[ty,k,v]of[['sawtooth',1,.55],['sawtooth',1.006,.3],['square',.5,.12]]){const o=c.createOscillator(),a=c.createGain();o.type=ty;a.gain.value=v;o.frequency.setValueAtTime(f*k*.94,t);o.frequency.linearRampToValueAtTime(f*k,t+.07);if(L){o.frequency.setValueAtTime(f*k,t+.5);o.frequency.linearRampToValueAtTime(f*k*.86,t+d);const l=c.createOscillator(),q=c.createGain();l.frequency.value=6;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(f*k*.028,t+.45);l.connect(q).connect(o.frequency);l.start(t);l.stop(t+d)}o.connect(a).connect(w);o.start(t);o.stop(t+d)}
+  w.connect(b).connect(g).connect(out);t+=d+.04});return t}
+const wah=()=>{if(mute)return;try{ac=ac||new AudioContext();ac.resume&&ac.resume();sad(ac,ac.currentTime+.05)}catch(e){}};
 function beep(fs,d=.09,ty='triangle'){if(mute)return;try{ac=ac||new AudioContext();let t=ac.currentTime;for(const f of fs){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7);t+=d}}catch(e){}}
 function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d');c.hidden=false;const W=c.width=innerWidth,H=c.height=innerHeight,C=['#FFE45C','#F7B8E0','#B3DAF8','#FFB595','#fff'],a=Array.from({length:n},()=>({x:Math.random()*W,y:-Math.random()*H*.6,v:3+Math.random()*4,s:7+Math.random()*9,r:Math.random()*6,c:C[rnd(5)]}));let f=0;const go=()=>{x.clearRect(0,0,W,H);for(const p of a){p.y+=p.v;p.r+=.1;x.save();x.translate(p.x+Math.sin(p.r)*14,p.y);x.rotate(p.r);x.fillStyle=p.c;x.strokeStyle='#2B1D2E';x.lineWidth=1.5;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.strokeRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}if(++f<190)requestAnimationFrame(go);else c.hidden=true};go()}
 
@@ -463,7 +473,7 @@ function onView(o){
  if(old){if(o.ph==='play'&&(old.round!==o.round||old.sit!==o.sit))beep([330,440,550]);
   else if(o.ph==='play'&&o.plays.length>old.plays.length)beep([260],.07);
   else if(o.ph==='reveal'&&o.plays.filter(x=>x.m).length>old.plays.filter(x=>x.m).length)beep([500,700],.06);
-  if(old.ph==='reveal'&&(o.ph==='result'||o.ph==='over')){if(o.win===o.me||o.ph==='over')confetti(o.ph==='over'?240:90);beep(o.win===o.me?[523,659,784,1046]:[523,659],.11)}}
+  if(old.ph==='reveal'&&(o.ph==='result'||o.ph==='over')){if(o.win===o.me||o.ph==='over')confetti(o.ph==='over'?240:90);if(o.win)beep(o.win===o.me?[523,659,784,1046]:[523,659],.11);else wah()}}
  render()}
 tick(()=>{if(!joined)return;const n=Date.now();if(srv){srv.seen[sid]=n;srv.beat();srv.bots();srv.time()}
  if(n-lastHi>(V?8000:2500))hi();for(const p of pend)if(n-p.at>1800){p.at=n;toSrv(p.m)}status()});
@@ -535,11 +545,11 @@ function cards(){const box=$('#plays'),ph=V.ph,j=V.judge===V.me,done=ph==='resul
   if(x.m&&!c._m){c._m=x.m;c.querySelector('.fr').innerHTML=card(x.m,'',x.b);const im=c.querySelector('.fr [data-m]'),go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('open')));if(im.complete||im.readyState>1)go();else{im.addEventListener(im.play?'loadeddata':'load',go,{once:true});setTimeout(go,2500)}}
   c.classList.toggle('sel',sel===x.k&&ph==='reveal');c.classList.toggle('win',done&&x.by===V.win);c.classList.toggle('lose',done&&x.by!==V.win);y.classList.toggle('w',done&&x.by===V.win);
   if(done)setH(y,avi(P(x.by).av)+'<b>'+esc(P(x.by).name)+'</b>'+(x.by===V.win?'<span>'+(lst()?'−':'+')+V.gain+'</span>':''))})}
-const won=()=>T(lst()?(V.gain>1?'{0} сбрасывает 2 карты!':'{0} сбрасывает карту'):V.gain>1?'{0} забирает 2 очка!':'Очко забирает {0}',esc(P(V.win).name));
+const won=()=>!V.win?T(lst()?'Ни один не подошёл, никто не сбрасывает':'Ни один не подошёл, очко никому'):T(lst()?(V.gain>1?'{0} сбрасывает 2 карты!':'{0} сбрасывает карту'):V.gain>1?'{0} забирает 2 очка!':'Очко забирает {0}',esc(P(V.win).name));
 function dock(){const ph=V.ph,j=V.judge===V.me,jn=esc(P(V.judge).name),n=V.players.filter(p=>p.id!==V.judge).length,left=V.plays.filter(x=>!x.m).length;let h='';const msg=t=>`<div id="msg">${t}</div>`,btn=(a,t,c='',d='')=>`<button class="btn ${c}" data-a="${a}" ${d}>${t}</button>`;
  if(j){if(ph==='draw')h=msg(T('Ты ведущий! Тяни первую карточку и читай вслух.'))+btn('next',T('Тянуть карточку'));
   else if(ph==='play')h=msg(T('Прочитай вслух. Мемов на столе: {0} из {1}',V.plays.length,n))+(!V.lim&&V.plays.length?btn('force',T('Больше не ждать'),'w'):btn('swap',T('Другую ситуацию'),'w',V.plays.length?'disabled':''));
-  else if(ph==='reveal')h=left?msg(T('Открывай мемы по одному, жми на карточки'))+btn('flip',T('Открыть следующий')):msg(sel?T('Точно этот?'):T('Чей мем лучше? Жми на него'))+btn('pick',T(lst()?'Выбрать этот':'Дать очко'),'',sel?'':'disabled');
+  else if(ph==='reveal')h=left?msg(T('Открывай мемы по одному, жми на карточки'))+btn('flip',T('Открыть следующий')):msg(sel?T('Точно этот?'):T('Чей мем лучше? Жми на него'))+`<div class="two">${btn('none',T('Ни один не подходит'),'w')}${btn('pick',T(lst()?'Выбрать этот':'Дать очко'),'',sel?'':'disabled')}</div>`;
   else if(ph==='result')h=msg(won())+btn('next',T('Следующая карточка'))}
  else{const idle=btn('play',T('Кинуть на стол'),'','disabled');if(ph==='draw')h=msg(T('Ведущий {0} сейчас вытянет карточку',jn))+idle;
   else if(ph==='play')h=V.mine?msg(T('Мем на столе. Ждём остальных'))+btn('back',T('Забрать обратно'),'w'):msg(sel?T('Кидаем этот?'):T('Выбери мем в тему'))+btn('play',T('Кинуть на стол'),'',sel?'':'disabled');
@@ -594,6 +604,8 @@ async function files(fs){const add=[];for(const f of[...fs].slice(0,80-V.pics.le
 async function copy(b){try{await navigator.clipboard.writeText(share())}catch(e){const i=$('#lnk');if(i){i.select();document.execCommand('copy')}}const t=b.innerHTML;b.innerHTML=b.classList.contains('it')?ICO.ok+T('Ссылка скопирована'):b.dataset.tl?ICO.ok:T('Готово');setTimeout(()=>b.innerHTML=t,1300)}
 /*ROADUI*/
 const pop=h=>{$('#pop').innerHTML=h;$('#pop').hidden=false};
+/* выделять и копировать можно только правила и поля ввода */
+for(const n of['contextmenu','dragstart','copy','selectstart'])document.addEventListener(n,e=>{const x=e.target.nodeType===1?e.target:e.target.parentElement;if(n==='copy'&&document.activeElement&&document.activeElement.matches('input,textarea'))return;if(!(x&&x.closest('input,textarea,#l2 p')))e.preventDefault()});
 document.addEventListener('click',e=>{const t=e.target.closest('button,#pop,#lnk');if(!t)return;const d=t.dataset;
  if(t.id==='pop'){if(!e.target.closest('.panel'))t.hidden=true;return}if(t.id==='lnk')return t.select();
  if(t.closest('#pop')&&(d.kick||d.judge||d.x||d.a==='restart'))$('#pop').hidden=true;
@@ -613,7 +625,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,#pop,#lnk
  if(d.h){sel=sel===d.h?null:d.h;return render()}
  if(d.c){const j=V.judge===V.me;if(j&&V.ph==='reveal'){if(!d.m)return act({k:'flip',c:d.c});if(V.plays.every(x=>x.m)){sel=sel===d.c?null:d.c;return render()}}return}
  const r=V.round;
- if(d.a==='play'&&sel){act({k:'play',m:sel,r})}else if(d.a==='flip'){const x=V.plays.find(y=>!y.m);if(x)act({k:'flip',c:x.k})}else if(d.a==='pick'&&sel)act({k:'pick',c:sel});
+ if(d.a==='play'&&sel){act({k:'play',m:sel,r})}else if(d.a==='flip'){const x=V.plays.find(y=>!y.m);if(x)act({k:'flip',c:x.k})}else if(d.a==='pick'&&sel)act({k:'pick',c:sel});else if(d.a==='none')act({k:'none',r});
  else if(d.a==='lobby'||d.a==='restart')act({k:d.a});else if(d.a==='bot')act({k:'bot',l:lang});else if(['next','swap','force','back','start'].includes(d.a))act({k:d.a,r})});
 document.addEventListener('click',e=>{if(ddo&&!e.target.closest('.dd')){ddo=false;tools()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#pop').hidden=true;if(ddo){ddo=false;tools()}}});
