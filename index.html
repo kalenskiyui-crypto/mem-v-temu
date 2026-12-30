@@ -524,7 +524,7 @@ const dead=new Set();document.addEventListener('error',e=>{const t=e.target,m=t.
 /* ---------- звук и конфетти ---------- */
 let ac,mute=!!store.get('mute');
 /* грустный тромбон «уа-уа-уа-уааа»: каждая нота ниже прошлой, фильтр открывается и закрывается, последняя дрожит и сползает */
-function sad(c,t0){const out=c.createGain(),cp=c.createDynamicsCompressor();out.gain.value=.3;out.connect(cp).connect(c.destination);let t=t0;[[311,.36],[293.7,.36],[277.2,.36],[261.6,1.5]].forEach(([f,d],i)=>{const L=i===3,g=c.createGain(),w=c.createBiquadFilter(),b=c.createBiquadFilter();w.type='lowpass';w.Q.value=5;b.type='peaking';b.frequency.value=620;b.gain.value=5;
+function sad(c,t0){const out=c.createGain(),cp=c.createDynamicsCompressor();const vol=c.createGain();vol.gain.value=.5;out.gain.value=.3;out.connect(cp).connect(vol).connect(c.destination);let t=t0;[[311,.36],[293.7,.36],[277.2,.36],[261.6,1.5]].forEach(([f,d],i)=>{const L=i===3,g=c.createGain(),w=c.createBiquadFilter(),b=c.createBiquadFilter();w.type='lowpass';w.Q.value=5;b.type='peaking';b.frequency.value=620;b.gain.value=5;
   w.frequency.setValueAtTime(320,t);w.frequency.linearRampToValueAtTime(1750,t+Math.min(.16,d*.45));w.frequency.linearRampToValueAtTime(L?900:380,t+d*.95);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.8,t+.05);g.gain.setValueAtTime(.8,t+d*.62);g.gain.linearRampToValueAtTime(0,t+d*.97);
   for(const[ty,k,v]of[['sawtooth',1,.55],['sawtooth',1.006,.3],['square',.5,.12]]){const o=c.createOscillator(),a=c.createGain();o.type=ty;a.gain.value=v;o.frequency.setValueAtTime(f*k*.94,t);o.frequency.linearRampToValueAtTime(f*k,t+.07);if(L){o.frequency.setValueAtTime(f*k,t+.5);o.frequency.linearRampToValueAtTime(f*k*.86,t+d);const l=c.createOscillator(),q=c.createGain();l.frequency.value=6;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(f*k*.028,t+.45);l.connect(q).connect(o.frequency);l.start(t);l.stop(t+d)}o.connect(a).connect(w);o.start(t);o.stop(t+d)}
   w.connect(b).connect(g).connect(out);t+=d+.04});return t}
@@ -815,7 +815,7 @@ function relang(){names();document.documentElement.lang=lang;document.querySelec
  hero();$('#avl').setAttribute('aria-label',T('Предыдущая аватарка'));$('#avr').setAttribute('aria-label',T('Следующая аватарка'));$('#err').textContent='';
  slots.forEach(x=>x.e.remove());slots.length=0;$('#hs').textContent='';$('#mid')._s='';$('#fan')._h='';$('#tiles')._h='';$('#htl')._h='';document.querySelectorAll('.logo').forEach(l=>{l.innerHTML=PLATFORM.split(' ').map(w=>`<span>${jig(w)}</span>`).join('');l.setAttribute('aria-label',PLATFORM+': '+T('Все игры'));l.title=T('Все игры')});tools();render();status()}
 /* если браузер показал старую копию из памяти, сами переходим на свежую */
-const VER='0be19e5e';
+const VER='40e99478';
 const fresh=local?Promise.resolve():fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^[0-9a-f]{8}$/.test(t)&&t!==VER&&!joined&&!location.search.includes('v='+t)){location.replace(location.pathname+'?v='+t+location.hash);return true}}).catch(()=>{});
 /* старт */
 const clean=s=>(s.split('#').pop()||'').split('-').pop().trim().toLowerCase().replace(/[^a-z0-9]/g,'');
