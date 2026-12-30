@@ -88,3 +88,26 @@ function roadClick(t,d){const r=rR();if(!r)return false;const h=r.hand.find(x=>x
  if(d.r==='toss'&&h){act({k:'toss',i:h.i,no});return true}
  if(d.r==='go'&&h){if(rPath(h.t)&&rp)act({k:'put',i:h.i,c:rp.c,f:rp.f,no});else if(h.t==='burn'&&rp)act({k:'burn',i:h.i,c:rp.c,no});else if(h.t==='eye'&&rp)act({k:'eye',i:h.i,g:rGoal(rp.c),no});return true}
  return false}
+/* перетаскивание: карту тянут из руки на жёлтую клетку, с клетки на клетку или обратно в руку. Нажатия работают как раньше.
+   Пальцем карта едет чуть выше касания, чтобы её было видно; ловим по середине карты */
+let rDrag=null;
+function rDragPos(e){const D=rDrag,s=D.s;D.x=e.clientX;D.y=e.clientY-D.up;D.g.style.transform=`translate(${D.x-s/2}px,${D.y-s/2}px)`;
+ const B=$('#rb').getBoundingClientRect(),x=Math.floor((D.x-B.left)/s),y=Math.floor((D.y-B.top)/s),c=x<0||y<0||x>=RW||y>=RH?-1:(RH-1-y)*RW+x,f=D.sh?null:rCells().get(c),to=D.sh&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-rto]');
+ D.c=f?c:-1;D.f=f?f[0]:rF(D.h);D.to=to?+to.dataset.rto:0;
+ document.querySelectorAll('.hov').forEach(z=>z.classList.remove('hov'));if(f)$(`[data-cell="${c}"]`).classList.add('hov');if(to)to.classList.add('hov');
+ if(rPath(D.h.t))setH(D.g.firstChild,rTile(D.h.t,D.f,D.h.i))}
+function rDragEnd(ok,e){const D=rDrag;if(!D)return;rDrag=null;$('#road').classList.remove('drg');document.querySelectorAll('.hov').forEach(z=>z.classList.remove('hov'));if(!D.g)return;D.g.remove();
+ if(rs!==D.h.i||!rMine())return render();
+ if(ok&&D.to){render();const b=$(`#rtray [data-rto="${D.to}"]`);if(b)roadClick(b,b.dataset);return}
+ if(ok&&D.c>=0){rp={c:D.c,f:D.f};if(rPath(D.h.t))rfl[D.h.i]=D.f;beep([480],.04)}
+ else if(!ok||e.clientY<$('#rdock').getBoundingClientRect().top)rp=D.p; /* мимо: карта возвращается, где была */
+ render()}
+$('#road').addEventListener('pointerdown',e=>{if(rDrag||e.button||!e.isPrimary||!rR()||!rMine()||rhit)return;const a=e.target.closest('.rhc'),b=e.target.closest('.rcell.pv'),i=a?+a.dataset.rh:b?rs:null,h=i!==null&&rR().hand.find(x=>x.i===i);if(h)rDrag={h,id:e.pointerId,x0:e.clientX,y0:e.clientY,t:e.pointerType}});
+addEventListener('pointermove',e=>{const D=rDrag;if(!D||e.pointerId!==D.id)return;
+ if(!D.g){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<8)return;if(!rMine()||!rR().hand.some(x=>x.i===D.h.i)){rDrag=null;return}
+  try{$('#road').setPointerCapture(D.id)}catch(_){}
+  D.p=rs===D.h.i?rp:null;D.sh=D.h.t==='lock'||D.h.t==='key';D.s=$('#rb').getBoundingClientRect().width/RW;D.up=D.sh?D.s*.8:D.t==='mouse'?0:D.s*.7;rs=D.h.i;rp=null;
+  D.g=document.createElement('div');D.g.className='rghost'+(rPath(D.h.t)?'':' ac');D.g.style.width=D.g.style.height=D.s+'px';D.g.innerHTML='<div>'+(rPath(D.h.t)?'':rItem(D.h.t))+'</div>';document.body.append(D.g);$('#road').classList.add('drg');beep([400],.04);render()}
+ if(rs!==D.h.i)return rDragEnd(false,e);rDragPos(e)});
+addEventListener('pointerup',e=>{const D=rDrag;if(!D||e.pointerId!==D.id)return;if(D.g){rDragPos(e);const st=z=>{z.stopPropagation();z.preventDefault()};document.addEventListener('click',st,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',st,true),0)}rDragEnd(true,e)});
+addEventListener('pointercancel',e=>{if(rDrag&&e.pointerId===rDrag.id)rDragEnd(false,e)});

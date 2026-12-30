@@ -229,7 +229,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 #road.aim #rtray,#road.aim #rtray *{cursor:var(--cur),pointer}#road.aim #rw,#road.aim #rw *{cursor:var(--cur),auto}
 .rhit{position:absolute;left:50%;top:2px;width:62px;height:62px;opacity:0;pointer-events:none;transform-origin:15% 90%}.hit .rhit{animation:rhit .46s ease-in both}.hit.lock .av{animation:bonk .3s .2s}.hit{background:var(--y)!important}@keyframes rhit{0%{opacity:1;transform:rotate(55deg) scale(1.15)}45%{opacity:1;transform:rotate(-22deg)}100%{opacity:1;transform:rotate(0)}}@keyframes bonk{0%,100%{transform:none}25%{transform:translate(-4px,3px) rotate(-7deg)}60%{transform:translate(4px,0) rotate(6deg)}}.chip.bonk{animation:bonk .4s 2}
 .rend .rk .ef{width:44px;height:44px;flex:none}.rk.gd,.rk.gd:first-child{background:#D7F0C6}.rend .rk.bad:first-child{background:#FFC9C2}
-.gname{font-size:34px;margin-bottom:16px}.how{display:grid;gap:10px;margin:12px 0 20px}.how>div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}.how i{display:block;width:52px;height:52px;border-radius:13px;overflow:hidden;position:relative}.how p{margin:0;font-weight:600;font-size:15.5px;line-height:1.35}
+.rhc:not([disabled]){cursor:grab;touch-action:none}.rcell.pv{cursor:grab;touch-action:none}.rghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}.rghost>div{width:100%;height:100%;overflow:hidden;border-radius:10px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink),0 12px 18px rgba(8,20,4,.5);transform:scale(1.06) rotate(-2deg)}.rghost.ac>div{background:#FFF6DA;padding:10%}#road.drg,#road.drg *{cursor:grabbing!important}#road.drg .rhc.on{opacity:.35}.rcell.hov{outline:4px solid #fff;outline-offset:-2px;z-index:4;animation:none!important;background:rgba(255,216,77,.9)!important}.rwho button.hov{background:var(--y);transform:translateY(-4px)}.gname{font-size:34px;margin-bottom:16px}.how{display:grid;gap:10px;margin:12px 0 20px}.how>div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}.how i{display:block;width:52px;height:52px;border-radius:13px;overflow:hidden;position:relative}.how p{margin:0;font-weight:600;font-size:15.5px;line-height:1.35}
 .eart{width:min(172px,14.5vw);flex:none}.eart .rcn{height:44px;font-size:10cqw}.eart:nth-child(1){transform:rotate(-8deg)}.eart:nth-child(2){transform:translateY(-10px) rotate(2deg);margin-left:-20px;z-index:1}.eart:nth-child(3){transform:translateY(6px) rotate(10deg);margin-left:-20px}
 @media(max-width:820px){#rev{padding:7px 8px 0;gap:8px;min-height:42px}.rd{min-width:0;padding:4px 8px 4px 4px;font-size:11px}.rd b{min-width:27px;padding:6px 4px;font-size:13px}.re{font-size:13px}.rtm{width:42px;height:34px;font-size:17px;margin-left:0}#rw{padding:5px}:root{--rcw:min(78px,11vh)}#rh{gap:6px}.rc{padding:4px 4px 0;border-radius:10px}.rcn{height:19px}.two .btn{flex:1 1 0;font-size:13px;letter-spacing:-.01em;padding-left:4px;padding-right:4px}.two .btn.w{flex-grow:1.5}#rtray{width:100%;padding:12px 8px 12px;border-radius:18px 18px 0 0}.rwho{gap:7px}.rwho button{width:calc(25% - 6px);max-width:86px;font-size:12px;padding:6px 3px}#rdock{gap:7px;padding:6px 10px calc(13px + env(safe-area-inset-bottom))}#rm{font-size:13px;height:30px}#ra{gap:9px}#ra .btn{font-size:15px;padding:11px 6px}.rrole{width:48px}.chip .rl{width:25px;height:25px;left:-3px;top:-3px;border-width:1.5px}.gname{font-size:28px}}
 #strip3 .chip small{min-width:56px}#strip3 .chip b{max-width:92px}@media(min-width:821px){#strip3 .chip .av{width:42px;height:42px}#joinf{padding:26px 36px 28px}.pick{margin-bottom:24px}#joinf .code{margin-top:24px}}
@@ -776,6 +776,29 @@ function roadClick(t,d){const r=rR();if(!r)return false;const h=r.hand.find(x=>x
  if(d.r==='toss'&&h){act({k:'toss',i:h.i,no});return true}
  if(d.r==='go'&&h){if(rPath(h.t)&&rp)act({k:'put',i:h.i,c:rp.c,f:rp.f,no});else if(h.t==='burn'&&rp)act({k:'burn',i:h.i,c:rp.c,no});else if(h.t==='eye'&&rp)act({k:'eye',i:h.i,g:rGoal(rp.c),no});return true}
  return false}
+/* перетаскивание: карту тянут из руки на жёлтую клетку, с клетки на клетку или обратно в руку. Нажатия работают как раньше.
+   Пальцем карта едет чуть выше касания, чтобы её было видно; ловим по середине карты */
+let rDrag=null;
+function rDragPos(e){const D=rDrag,s=D.s;D.x=e.clientX;D.y=e.clientY-D.up;D.g.style.transform=`translate(${D.x-s/2}px,${D.y-s/2}px)`;
+ const B=$('#rb').getBoundingClientRect(),x=Math.floor((D.x-B.left)/s),y=Math.floor((D.y-B.top)/s),c=x<0||y<0||x>=RW||y>=RH?-1:(RH-1-y)*RW+x,f=D.sh?null:rCells().get(c),to=D.sh&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-rto]');
+ D.c=f?c:-1;D.f=f?f[0]:rF(D.h);D.to=to?+to.dataset.rto:0;
+ document.querySelectorAll('.hov').forEach(z=>z.classList.remove('hov'));if(f)$(`[data-cell="${c}"]`).classList.add('hov');if(to)to.classList.add('hov');
+ if(rPath(D.h.t))setH(D.g.firstChild,rTile(D.h.t,D.f,D.h.i))}
+function rDragEnd(ok,e){const D=rDrag;if(!D)return;rDrag=null;$('#road').classList.remove('drg');document.querySelectorAll('.hov').forEach(z=>z.classList.remove('hov'));if(!D.g)return;D.g.remove();
+ if(rs!==D.h.i||!rMine())return render();
+ if(ok&&D.to){render();const b=$(`#rtray [data-rto="${D.to}"]`);if(b)roadClick(b,b.dataset);return}
+ if(ok&&D.c>=0){rp={c:D.c,f:D.f};if(rPath(D.h.t))rfl[D.h.i]=D.f;beep([480],.04)}
+ else if(!ok||e.clientY<$('#rdock').getBoundingClientRect().top)rp=D.p; /* мимо: карта возвращается, где была */
+ render()}
+$('#road').addEventListener('pointerdown',e=>{if(rDrag||e.button||!e.isPrimary||!rR()||!rMine()||rhit)return;const a=e.target.closest('.rhc'),b=e.target.closest('.rcell.pv'),i=a?+a.dataset.rh:b?rs:null,h=i!==null&&rR().hand.find(x=>x.i===i);if(h)rDrag={h,id:e.pointerId,x0:e.clientX,y0:e.clientY,t:e.pointerType}});
+addEventListener('pointermove',e=>{const D=rDrag;if(!D||e.pointerId!==D.id)return;
+ if(!D.g){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<8)return;if(!rMine()||!rR().hand.some(x=>x.i===D.h.i)){rDrag=null;return}
+  try{$('#road').setPointerCapture(D.id)}catch(_){}
+  D.p=rs===D.h.i?rp:null;D.sh=D.h.t==='lock'||D.h.t==='key';D.s=$('#rb').getBoundingClientRect().width/RW;D.up=D.sh?D.s*.8:D.t==='mouse'?0:D.s*.7;rs=D.h.i;rp=null;
+  D.g=document.createElement('div');D.g.className='rghost'+(rPath(D.h.t)?'':' ac');D.g.style.width=D.g.style.height=D.s+'px';D.g.innerHTML='<div>'+(rPath(D.h.t)?'':rItem(D.h.t))+'</div>';document.body.append(D.g);$('#road').classList.add('drg');beep([400],.04);render()}
+ if(rs!==D.h.i)return rDragEnd(false,e);rDragPos(e)});
+addEventListener('pointerup',e=>{const D=rDrag;if(!D||e.pointerId!==D.id)return;if(D.g){rDragPos(e);const st=z=>{z.stopPropagation();z.preventDefault()};document.addEventListener('click',st,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',st,true),0)}rDragEnd(true,e)});
+addEventListener('pointercancel',e=>{if(rDrag&&e.pointerId===rDrag.id)rDragEnd(false,e)});
 
 const pop=h=>{$('#pop').innerHTML=h;$('#pop').hidden=false};
 /* выделять и копировать можно только правила и поля ввода */
@@ -828,7 +851,7 @@ function relang(){names();document.documentElement.lang=lang;document.querySelec
  hero();$('#avl').setAttribute('aria-label',T('Предыдущая аватарка'));$('#avr').setAttribute('aria-label',T('Следующая аватарка'));$('#err').textContent='';
  slots.forEach(x=>x.e.remove());slots.length=0;$('#hs').textContent='';$('#mid')._s='';$('#fan')._h='';$('#tiles')._h='';$('#htl')._h='';document.querySelectorAll('.logo').forEach(l=>{l.innerHTML=PLATFORM.split(' ').map(w=>`<span>${jig(w)}</span>`).join('');l.setAttribute('aria-label',PLATFORM+': '+T('Все игры'));l.title=T('Все игры')});tools();render();status()}
 /* если браузер показал старую копию из памяти, сами переходим на свежую */
-const VER='2cbad232';
+const VER='f40542c1';
 const fresh=local?Promise.resolve():fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^[0-9a-f]{8}$/.test(t)&&t!==VER&&!joined&&!location.search.includes('v='+t)){location.replace(location.pathname+'?v='+t+location.hash);return true}}).catch(()=>{});
 /* старт */
 const clean=s=>(s.split('#').pop()||'').split('-').pop().trim().toLowerCase().replace(/[^a-z0-9]/g,'');
