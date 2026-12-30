@@ -21,16 +21,15 @@ let rf=null;const rStep=()=>V.ph!=='roadend'?0:!rf?3:Date.now()<rf.a?1:Date.now(
 let rs=null,rp=null,rno=-1,rdl=0,rseen='',rlog=0; // выбранная карта, место на поле, ход, таймер
 const rR=()=>V&&V.r,rMine=()=>V.ph==='road'&&rR().turn===V.me;
 const rOpenG=()=>rR().goals.map(g=>g.o&&g.g===false);
-/* карту можно крутить на все четыре стороны. Сама она встаёт так, чтобы сошлись все края; если игрок повернул её сам, его поворот главнее.
-   rfl: поворот каждой карты, rmn: повёрнутые вручную */
-let rfl={},rmn={};const rF=h=>rfl[h.i]||0;
+/* карту можно крутить на все четыре стороны. Если в клетке она подходит как есть, так и остаётся, иначе сама встаёт нужной стороной. rfl: поворот каждой карты */
+let rfl={};const rF=h=>rfl[h.i]||0;
 const rAll=h=>{const r=rR(),m=new Map();if(h&&rPath(h.t)&&!r.lock&&rMine())for(const x of rSpots(r.cells,rOpenG(),h.t))m.set(x.c,[...(m.get(x.c)||[]),x]);return m};
-const rBest=(h,l)=>{const w=l.find(x=>x.f===rF(h)),b=Math.min(...l.map(x=>x.b));return w&&(rmn[h.i]||w.b===b)?w.f:l.find(x=>x.b===b).f};
-const rTurn=h=>{const F=rRots(h.t),ok=rp?(rAll(h).get(rp.c)||[]).map(x=>x.f):F,i=F.indexOf(rF(h));for(let k=1;k<=F.length;k++){const f=F[(i+k)%F.length];if(ok.includes(f)){rfl[h.i]=f;break}}rmn[h.i]=1;if(rp)rp.f=rF(h);beep([480],.04);render()};
+const rBest=(h,l)=>(l.find(x=>x.f===rF(h))||l[0]).f;
+const rTurn=h=>{const F=rRots(h.t),ok=rp?(rAll(h).get(rp.c)||[]).map(x=>x.f):F,i=F.indexOf(rF(h));for(let k=1;k<=F.length;k++){const f=F[(i+k)%F.length];if(ok.includes(f)){rfl[h.i]=f;break}}if(rp)rp.f=rF(h);beep([480],.04);render()};
 const RROT='<svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.4h-4.4"/></svg>';
 function rCells(){const r=rR(),h=r.hand.find(x=>x.i===rs);if(!h||!rMine())return new Map();const m=new Map();if(rPath(h.t)){for(const[c,f]of rAll(h))m.set(c,[rBest(h,f)])}else if(h.t==='burn')Object.keys(r.cells).forEach(c=>m.set(+c,[0]));else if(h.t==='eye')r.goals.forEach((g,i)=>{if(!g.o&&g.g===null)m.set(RG[i],[0])});return m}
 function onRoad(old,o){const r=o.r,q=old&&old.r;rdl=r.lim&&o.ph==='road'?Date.now()+r.left:0;if(r.no!==rno||o.ph!=='road'){rno=r.no;rs=rp=null}if(o.ph!=='roadend'&&rf){rf.t.forEach(clearTimeout);rf=null}
- if(!q||old.ph==='lobby'||old.ph==='roadend'&&o.ph==='road'){rlog=0;rfl={};rmn={};if(o.ph==='road')setTimeout(rRole,300);return}
+ if(!q||old.ph==='lobby'||old.ph==='roadend'&&o.ph==='road'){rlog=0;rfl={};if(o.ph==='road')setTimeout(rRole,300);return}
  if(o.ph==='road'&&r.turn===o.me&&q.turn!==o.me)beep([523,659],.1);
  const l=r.log.at(-1);if(l&&l.n!==q.log.at(-1)?.n)beep(l.k==='burn'?[300,180]:l.k==='lock'?[220,160]:l.k==='empty'?[330,220]:[260],.08);
  if(old.ph==='road'&&o.ph==='roadend'){$('#pop').hidden=true;const me=r.ps[o.me],win=me&&me.bad===(r.win==='bad'),was=q.log.at(-1)?.n||0,m=r.log.filter(x=>x.n>was&&!['gold','empty'].includes(x.k)).at(-1),p1=m&&m.k==='put'?2800:m?1800:300,p2=p1+2000;
@@ -38,7 +37,7 @@ function onRoad(old,o){const r=o.r,q=old&&old.r;rdl=r.lim&&o.ph==='road'?Date.no
  if(o.ph==='road')r.goals.forEach((g,i)=>{if(!g.o&&g.g!==null&&q.goals[i].g===null)pop(`<div class="panel rpop"><div class="big1a">${rBig(g.g?'gold':'empty')}</div><h2>${T(g.g?'Золото здесь!':'Здесь пусто, только жаба')}</h2><p class="mut">${T('Видишь это только ты. Можешь рассказать остальным, а можешь и соврать.')}</p><button class="btn" data-x="1">${T('Понятно')}</button></div>`)})}
 function rRole(){const r=rR();if(!r)return;if(r.bad===null)return pop(`<div class="panel rpop"><h2>${T('Игра уже идёт')}</h2><p class="mut">${T('Посмотри, чем закончится, в следующую войдёшь со всеми.')}</p><button class="btn" data-x="1">${T('Понятно')}</button></div>`);
  pop(`<div class="panel rpop"><p class="mut">${T('Только для тебя. Если показываешь экран, отвернись!')}</p><div class="big1a">${rElf(r.bad,V.me)}</div><h2>${T(r.bad?'Ты злой эльф':'Ты добрый эльф')}</h2><p>${T(r.bad?'Не дай дороге дойти до золота. Строй тупики, поджигай, ломай лопаты, но не попадись.':'Доведите дорогу от домика до сундука с золотом. Кто-то среди вас мешает.')}</p><p class="mut">${T('Злых эльфов в игре: {0}',r.evil)}</p><button class="btn" data-x="1">${T('Понятно')}</button></div>`)}
-const rHow=()=>`<p class="mut" style="margin:8px 0 14px">${T('Добрые ведут дорогу от домика к золоту, оно в одном из трёх сундуков. Злые тайно мешают, и до конца никто не знает, кто они. За ход играешь или сбрасываешь одну карту и берёшь новую. Карту можно повернуть любой стороной, но хотя бы одним краем она должна продолжать дорогу. Со сломанной лопатой строить нельзя, новую можно дать другому или себе. Дошли до золота, победили добрые. Кончилась колода, сразу победили злые, карты на руках не считаются.')}</p>`;
+const rHow=()=>`<div class="how">${[[rElf(false,0),'Добрые ведут дорогу от домика к золоту. Оно в одном из трёх сундуков.'],[rElf(true,0),'Злые тайно мешают. Кто злой, узнаете только в конце.'],[rTile('nes',0),'За ход одна карта: положи её или сбрось. Дорога должна сойтись с соседними картами.'],[rItem('lock','#F7C6B8'),'Сломали лопату? Строить нельзя, пока не получишь новую.'],[rItem('gold','#FFE9A8'),'Дошли до золота, победили добрые. Кончилась колода, победили злые.']].map(([p,t])=>`<div><i>${p}</i><p>${T(t)}</p></div>`).join('')}</div>`;
 function roadView(){const r=rR(),st=rStep(),end=st===3,mine=rMine(),q=r.ps[V.me];
  const tp=V.players.find(p=>p.id===r.turn);
  setH($('#strip3'),V.players.map(p=>{const x=r.ps[p.id],t=st<2&&p.id===r.turn,bad=end&&x&&x.bad;const lh=r.log.at(-1);return `<button class="chip ${t?'j':''} ${lh&&lh.to===p.id&&(lh.k==='lock'||lh.k==='key')?'bonk':''} ${bad?'win':''} ${p.on?'':'off'}" data-p="${p.id}">${avi(p.av)}<span><b>${esc(p.name)}${p.id===V.me?'<i>'+T(' (ты)')+'</i>':''}</b><small>${!p.on?T('не в сети'):!x?T('смотрит'):x.lock?T('без лопаты'):t?T('ходит'):T('в игре')}</small></span>${x&&x.lock?`<span class="rl" role="img" aria-label="${T('без лопаты')}">${rItem('lock')}</span>`:''}${x?`<span class="sc">${st===1||st===2?rf.sc[p.id]??p.score:p.score}</span>`:''}</button>`}).join(''));

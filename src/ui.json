@@ -735,10 +735,6 @@
   "Злих ельфів",
   "Bad elves"
  ],
- "Добрые ведут дорогу от домика к золоту, оно в одном из трёх сундуков. Злые тайно мешают, и до конца никто не знает, кто они. За ход играешь или сбрасываешь одну карту и берёшь новую. Карту можно повернуть любой стороной, но хотя бы одним краем она должна продолжать дорогу. Со сломанной лопатой строить нельзя, новую можно дать другому или себе. Дошли до золота, победили добрые. Кончилась колода, сразу победили злые, карты на руках не считаются.": [
-  "Добрі ведуть дорогу від будиночка до золота, воно в одній з трьох скринь. Злі таємно заважають, і до кінця ніхто не знає, хто вони. За хід граєш або скидаєш одну картку й береш нову. Картку можна повернути будь-яким боком, але хоча б одним краєм вона має продовжувати дорогу. Зі зламаною лопатою будувати не можна, нову можна дати іншому або собі. Дійшли до золота, перемогли добрі. Скінчилася колода, одразу перемогли злі, картки на руках не рахуються.",
-  "Good elves build a road from the house to the gold, hidden in one of three chests. Bad elves secretly get in the way, and nobody knows who they are until the end. Each turn you play or discard one card and draw a new one. You can turn a card any way, but at least one side must continue the road. With a broken shovel you cannot build; a new one can go to someone else or to yourself. Reach the gold and the good elves win. When the deck runs out, the bad elves win at once, cards in hand do not count."
- ],
  "смотрит": [
   "дивиться",
   "watching"
@@ -962,5 +958,25 @@
  "Повернуть карту": [
   "Повернути картку",
   "Turn the card"
+ ],
+ "Добрые ведут дорогу от домика к золоту. Оно в одном из трёх сундуков.": [
+  "Добрі ведуть дорогу від будиночка до золота. Воно в одній з трьох скринь.",
+  "Good elves build a road from the house to the gold. It is in one of three chests."
+ ],
+ "Злые тайно мешают. Кто злой, узнаете только в конце.": [
+  "Злі таємно заважають. Хто злий, дізнаєтесь лише в кінці.",
+  "Bad elves secretly get in the way. You find out who they are only at the end."
+ ],
+ "За ход одна карта: положи её или сбрось. Дорога должна сойтись с соседними картами.": [
+  "За хід одна картка: поклади її або скинь. Дорога має зійтися із сусідніми картками.",
+  "One card per turn: play it or discard it. The road must match the cards next to it."
+ ],
+ "Сломали лопату? Строить нельзя, пока не получишь новую.": [
+  "Зламали лопату? Будувати не можна, поки не отримаєш нову.",
+  "Shovel broken? You cannot build until you get a new one."
+ ],
+ "Дошли до золота, победили добрые. Кончилась колода, победили злые.": [
+  "Дійшли до золота, перемогли добрі. Скінчилася колода, перемогли злі.",
+  "Reach the gold and the good elves win. The deck runs out and the bad elves win."
  ]
 }

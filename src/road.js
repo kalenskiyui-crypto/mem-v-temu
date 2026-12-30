@@ -20,11 +20,11 @@ function rReach(cells,open){const seen=new Set([RS]),q=[RS],hit=new Set();while(
   if(k&&!RT[k.t][4])continue;for(let d=0;d<4;d++){if(!e[d])continue;const n=rNb(c,d);if(n<0||seen.has(n))continue;const gi=rGoal(n);if(gi>=0){if(open[gi]){seen.add(n);q.push(n)}else hit.add(gi);continue}
    const m=cells[n];if(m&&rEd(m.t,m.f)[(d+2)%4]){seen.add(n);q.push(n)}}}
  return{seen,hit}}
-/* карта должна хотя бы одной стороной продолжать дорогу от домика; остальные края могут упираться в траву, так злые сбивают путь.
-   возвращает 0, если класть нельзя, иначе 1 + сколько краёв не сошлось */
-function rFits(cells,open,seen,t,f,c){if(cells[c]||c===RS||rGoal(c)>=0)return 0;const e=rEd(t,f);let link=0,b=0;for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0)continue;const g=rGoal(n),m=cells[n];
-  if(g>=0){if(open[g]&&seen.has(n)&&e[d])link=1;continue}if(n!==RS&&!m)continue;const o=n===RS?1:rEd(m.t,m.f)[(d+2)%4];if(o!==e[d])b++;else if(o&&seen.has(n)&&(n===RS||RT[m.t][4]))link=1}return link&&1+b}
-const rSpots=(cells,open,t)=>{const{seen}=rReach(cells,open),r=[],F=rRots(t);for(let c=0;c<RW*RH;c++)for(const f of F){const k=rFits(cells,open,seen,t,f,c);if(k)r.push({c,f,b:k-1})}return r};
+/* правило из книжки «Лиходій Лакі», стр. 8: карта продолжает дорогу от домика, и все её края сходятся с соседями: дорога к дороге, трава к траве.
+   Карты у нас квадратные, поэтому крутить их можно на все четыре стороны */
+function rFits(cells,open,seen,t,f,c){if(cells[c]||c===RS||rGoal(c)>=0)return 0;const e=rEd(t,f);let link=0;for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0)continue;const g=rGoal(n),m=cells[n];
+  if(g>=0){if(open[g]&&seen.has(n)&&e[d])link=1;continue}if(n!==RS&&!m)continue;const o=n===RS?1:rEd(m.t,m.f)[(d+2)%4];if(o!==e[d])return 0;if(o&&seen.has(n)&&(n===RS||RT[m.t][4]))link=1}return link}
+const rSpots=(cells,open,t)=>{const{seen}=rReach(cells,open),r=[],F=rRots(t);for(let c=0;c<RW*RH;c++)for(const f of F){if(rFits(cells,open,seen,t,f,c))r.push({c,f})}return r};
 /* сколько карт примерно осталось до сундуков want */
 function rDist(cells,open,want){const{seen,hit}=rReach(cells,open);if(want.some(g=>hit.has(g)))return 0;const D=new Map(),q=[];for(const c of seen){const k=cells[c],e=c===RS||rGoal(c)>=0?[1,1,1,1]:rEd(k.t,k.f);if(k&&!RT[k.t][4])continue;for(let d=0;d<4;d++){const n=rNb(c,d);if(e[d]&&n>=0&&!cells[n]&&n!==RS&&rGoal(n)<0&&!D.has(n)){D.set(n,1);q.push(n)}}}
  for(let i=0;i<q.length;i++){const c=q[i],v=D.get(c);for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0)continue;const g=rGoal(n);if(g>=0){if(want.includes(g))return v;continue}if(!cells[n]&&n!==RS&&!D.has(n)){D.set(n,v+1);q.push(n)}}}return 30}
@@ -66,15 +66,15 @@ const ROAD={
   const put=m=>({k:'put',i:m.h.i,c:m.c,f:m.f,no}),best=(l,f)=>{const m=Math.min(...l.map(f)),z=l.filter(x=>f(x)===m);return z[rnd(z.length)]},toss=()=>{const w=q.bad?h=>rPath(h.t)&&RT[h.t][4]?0:1:h=>rPath(h.t)?(RT[h.t][4]?2:0):h.t==='key'||h.t==='burn'?3:1;return{k:'toss',i:best(H,w).i,no}};
   if(q.lock&&of('key'))return{k:'key',to:p.id,i:of('key').i,no};
   if(!q.bad){
-   const good=mv.filter(m=>RT[m.h.t][4]&&m.d<d0);if(good.length)return put(best(good,m=>m.d*10-m.v+m.b*4));
+   const good=mv.filter(m=>RT[m.h.t][4]&&m.d<d0);if(good.length)return put(best(good,m=>m.d*10-m.v));
    if(of('burn')){const c=Object.keys(r.cells).map(Number).map(c=>{const x={...r.cells};delete x[c];return{c,d:rDist(x,open,W)}}).filter(x=>x.d<d0);if(c.length)return{k:'burn',c:best(c,x=>x.d).c,i:of('burn').i,no}}
    const fr=oth.filter(id=>r.ps[id].lock&&su(id)<2);if(of('key')&&fr.length)return{k:'key',to:fr[rnd(fr.length)],i:of('key').i,no};
    const ev=oth.filter(id=>!r.ps[id].lock&&su(id)>=3);if(of('lock')&&ev.length)return{k:'lock',to:best(ev,id=>-su(id)),i:of('lock').i,no};
    if(of('eye')&&gold===undefined&&W.length>1)return{k:'eye',g:W[rnd(W.length)],i:of('eye').i,no};
-   const eq=mv.filter(m=>RT[m.h.t][4]&&m.d===d0&&!m.b);if(eq.length&&rnd(3)===0)return put(eq[rnd(eq.length)]);return toss()}
+   const eq=mv.filter(m=>RT[m.h.t][4]&&m.d===d0);if(eq.length&&rnd(3)===0)return put(eq[rnd(eq.length)]);return toss()}
   const hot=d0<=3||r.deck.length<r.n*2,hurt=mv.filter(m=>m.d>d0);
   if(hot||rnd(100)<22){if(hurt.length)return put(best(hurt,m=>-m.d));if(of('burn')){const c=Object.keys(r.cells).map(Number).map(c=>{const x={...r.cells};delete x[c];return{c,d:rDist(x,open,W)}}).filter(x=>x.d>d0);if(c.length)return{k:'burn',c:best(c,x=>-x.d).c,i:of('burn').i,no}}
    const v=oth.filter(id=>!r.ps[id].lock);if(of('lock')&&v.length)return{k:'lock',to:v[rnd(v.length)],i:of('lock').i,no}}
   if(of('eye')&&gold===undefined&&W.length>1&&rnd(2))return{k:'eye',g:W[rnd(W.length)],i:of('eye').i,no};
-  if(!hot){const m=mv.filter(m=>RT[m.h.t][4]&&m.d<=d0&&!m.b);if(m.length&&rnd(100)<45)return put(m[rnd(m.length)])}return toss()}
+  if(!hot){const m=mv.filter(m=>RT[m.h.t][4]&&m.d<=d0);if(m.length&&rnd(100)<45)return put(m[rnd(m.length)])}return toss()}
 };
