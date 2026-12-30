@@ -125,7 +125,7 @@ T={'ns':(1,0,1,0,1),'ew':(0,1,0,1,1),'ne':(1,1,0,0,1),'nw':(1,0,0,1,1),'nes':(1,
 def road(t,seed,f=0):
     e=T[t]; e=(e[2],e[3],e[0],e[1],e[4]) if f else e; R=random.Random(seed); im=grass(seed+50); m=Image.new('L',(C,C)); d=ImageDraw.Draw(m); W=11; on=[i for i in range(4) if e[i]]
     if len(on)==2 and (on[1]-on[0])%2:
-        cx=C if 1 in on else 0; cy=0; d.ellipse([cx-32-W,cy-32-W,cx+32+W,cy+32+W],fill=255); d.ellipse([cx-32+W,cy-32+W,cx+32-W,cy+32-W],fill=0)
+        cx=C if 1 in on else 0; cy=C if 2 in on else 0; d.ellipse([cx-32-W,cy-32-W,cx+32+W,cy+32+W],fill=255); d.ellipse([cx-32+W,cy-32+W,cx+32-W,cy+32-W],fill=0)
         if not e[4]: d.rectangle([22,18,46,44],fill=0) if 0 else None
     else:
         for i in on:
@@ -150,7 +150,7 @@ def road(t,seed,f=0):
     im=im.convert('RGBA')
     if not e[4]:
         o=[rock(21,38,34),logs(),thorns()][seed%3]; x,y=32-o.width//2,32-o.height//2
-        if len(on)==2 and (on[1]-on[0])%2: x+= 6 if 1 in on else -6; y-=6
+        if len(on)==2 and (on[1]-on[0])%2: x+= 6 if 1 in on else -6; y+= 6 if 2 in on else -6
         im.alpha_composite(o,(x,y))
     return im
 def shadow(im,dy=6):

@@ -6,6 +6,8 @@ const rItem=(k,bg='')=>`<span class="rt rit" style="background-position:${IT[k]/
 const RC={lock:['Сломать','#F7C6B8'],key:['Ключ','#C9E7B8'],burn:['Поджог','#FFCFA0'],eye:['Подсмотреть','#C6E4F2']};
 const rIcon=t=>rItem(t,RC[t][1]);
 const rName=t=>T(rPath(t)?(RT[t][4]?'Дорога':'Тупик'):RC[t][0]);
+/* под открытым сундуком дорожка только с тех сторон, где она правда подходит */
+const rArms=c=>{const cs=rR().cells;return[0,1,2,3].map(d=>{const n=rNb(c,d),k=n<0?null:cs[n];return k&&rEd(k.t,k.f)[(d+2)%4]?`<i class="ra${d}">${rTile('x',0)}</i>`:''}).join('')};
 const R_HOUSE=rTile('new',0)+rItem('house');
 const rChest=st=>rItem(st),rBig=st=>rItem(st,st==='gold'?'#FFE27A':'#A9C98F');
 /* девять портретов 3x3: у каждого игрока свой эльф, 8 = половина на половину */
@@ -31,7 +33,7 @@ function roadView(){const r=rR(),end=V.ph==='roadend',mine=rMine(),q=r.ps[V.me];
  {const S=$('#strip3'),e=S.querySelector('.j');if(e&&S._t!==r.no){S._t=r.no;S.scrollTo({left:e.offsetLeft-S.clientWidth/2+e.offsetWidth/2,behavior:'smooth'})}}
  const sp=rCells();let g='';const last=r.log.at(-1),nw=last&&last.k==='put'?last.c:-1;
  for(let y=RH-1;y>=0;y--)for(let x=0;x<RW;x++){const c=y*RW+x,gi=rGoal(c),k=r.cells[c],can=sp.has(c),pv=rp&&rp.c===c,h=r.hand.find(z=>z.i===rs);let in_='';
-  if(c===RS)in_=R_HOUSE;else if(gi>=0){const G=r.goals[gi];in_=(G.o&&G.g===false?rTile('x',0):'')+rChest(G.g===null?'':G.g?'gold':'empty')+(!G.o&&G.g!==null?`<em>${T('знаешь ты')}</em>`:'')}else if(k)in_=rTile(k.t,k.f,c*7+k.by);else if(pv&&h&&rPath(h.t))in_=rTile(h.t,rp.f,c*7+V.me);
+  if(c===RS)in_=R_HOUSE;else if(gi>=0){const G=r.goals[gi];in_=(G.o?rArms(c):'')+rChest(G.g===null?'':G.g?'gold':'empty')+(!G.o&&G.g!==null?`<em>${T('знаешь ты')}</em>`:'')}else if(k)in_=rTile(k.t,k.f,c*7+k.by);else if(pv&&h&&rPath(h.t))in_=rTile(h.t,rp.f,c*7+V.me);
   g+=`<${can?'button type="button"':'div'} class="rcell ${in_?'':'e'} ${gi>=0?'goal':''} ${can?'can':''} ${pv?'pv':''} ${c===nw?'nw':''}" data-cell="${c}" ${can?`aria-label="${T('Клетка {0}',(RH-y)+'.'+(x+1))}"`:''}>${in_}${pv&&h&&!rPath(h.t)?`<i class="act">${rItem(h.t)}</i>`:''}${pv&&(sp.get(c)||[]).length>1?'<i class="rot"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.4h-4.4"/></svg></i>':''}</${can?'button':'div'}>`}
  setH($('#rb'),g);
  const N=id=>esc((V.players.find(p=>p.id===id)||{name:'?'}).name),l=r.log.at(-1),ev=!l?'':{put:T('{0} кладёт дорогу',N(l.by)),toss:T('{0} сбрасывает карту',N(l.by)),burn:T('{0} сжигает кусок дороги!',N(l.by)),lock:T('{0} ломает лопату: {1}',N(l.by),N(l.to)),key:T('{0} открывает сарай, новая лопата: {1}',N(l.by),N(l.to)),eye:T('{0} подсматривает в сундук {1}',N(l.by),(l.g||0)+1),empty:T('В сундуке {0} пусто!',(l.g||0)+1),gold:T('Золото найдено!')}[l.k]||'';
@@ -52,9 +54,9 @@ function rScene(s){const cv=$('#rsc'),R=$('#road').getBoundingClientRect(),B=$('
  if(!rImg){const m=new Image();m.onload=()=>{const k=document.createElement('canvas');k.width=m.width*3;k.height=m.height*3;const x=k.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(m,0,0,k.width,k.height);rImg=k;rScene(+$('#rb').style.getPropertyValue('--ts').replace('px',''))};m.src=/*ENV*/'';return}
  rKey=key;cv.width=R.width*q;cv.height=R.height*q;const x=cv.getContext('2d'),X=v=>Math.round(v*q),bx=B.left-R.left,by=B.top-R.top;x.imageSmoothingQuality='high';
  const rn=(a,b,k)=>{let h=(a*374761393+b*668265263+k*974634777)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},put=(sx,sy,w,h,l,t,r,d)=>x.drawImage(rImg,sx*3,sy*3,w*3,h*3,X(l),X(t),X(r)-X(l),X(d)-X(t)),x0=-Math.ceil(bx/s),x1=Math.ceil((R.width-bx)/s),y0=-Math.ceil(by/s),y1=Math.ceil((R.height-by)/s),ob=[];
- for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const on=i>=0&&i<RW&&j>=0&&j<RH,v=rn(i,j,on?7:1)*(on?12:8)|0;put(v%8*64,(on?64+(v>>3)*64:0),64,64,bx+i*s,by+j*s,bx+(i+1)*s,by+(j+1)*s);if(on)continue;
-  const d=Math.max(i<0?-i:i>=RW?i-RW+1:0,j<0?-j:j>=RH?j-RH+1:0),side=i<0||i>=RW,r=rn(i,j,2),z=rn(i,j,3);if(!side)continue;
-  if(d===1){if(r<.24)ob.push([i+.5,j+.8,['m0','m1','r0','b2'][z*4|0]])}else if(r<(d===2?.42:.6))ob.push([i+.5+(i<0?-1:1)*(bx/s<2.4?-.42:.12)+(rn(i,j,4)-.5)*.3,j+.95+(rn(i,j,5)-.5)*.5,z<.62?['t0','t1','t2'][z*4.8|0]:z<.9?['b0','b1'][z*20&1]:'r1'])}
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const on=i>=0&&i<RW&&j>=0&&j<RH,v=rn(i,j,on?7:1)*(on?12:8)|0;put(v%8*64,(on?64+(v>>3)*64:0),64,64,bx+i*s,by+j*s,bx+(i+1)*s,by+(j+1)*s);}
+ /* поле чистое: только два куста по бокам */
+ const lx=Math.max(.72,Math.min(bx/s-.75,1.9));ob.push([-lx,RH-1.2,'b0'],[RW+lx,2.1,'b1']);
  for(const[a,b,k]of ob.sort((p,q)=>p[1]-q[1])){const o=RE[k],w=o[2]/64*s,h=o[3]/64*s;put(o[0],o[1],o[2],o[3],bx+a*s-w/2,by+b*s-h,bx+a*s+w/2,by+b*s)}}
 addEventListener('resize',()=>{if(rR())rSize()});
 setInterval(()=>{const e=$('#rtm');if(!e||!rR())return;const l=Math.max(0,Math.ceil((rdl-Date.now())/1000)),t=rdl&&V.ph==='road'?String(Math.min(l,rR().lim)):'';if(e.textContent!==t){e.textContent=t;if(rMine()&&l<=5&&l>0)beep([880],.04,'square')}e.classList.toggle('hot',l<=5)},200);
