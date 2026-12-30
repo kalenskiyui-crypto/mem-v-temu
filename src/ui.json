@@ -735,9 +735,9 @@
   "Злих ельфів",
   "Bad elves"
  ],
- "Добрые ведут дорогу от домика к золоту, оно в одном из трёх сундуков. Злые тайно мешают, и до конца никто не знает, кто они. За ход играешь или сбрасываешь одну карту и берёшь новую. Дорога должна стыковаться со всеми соседними картами. Со сломанной лопатой строить нельзя, новую можно дать другому или себе. Дошли до золота, победили добрые. Кончилась колода, сразу победили злые, карты на руках не считаются.": [
-  "Добрі ведуть дорогу від будиночка до золота, воно в одній з трьох скринь. Злі таємно заважають, і до кінця ніхто не знає, хто вони. За хід граєш або скидаєш одну картку й береш нову. Дорога має стикуватися з усіма сусідніми картками. Зі зламаною лопатою будувати не можна, нову можна дати іншому або собі. Дійшли до золота, перемогли добрі. Скінчилася колода, одразу перемогли злі, картки на руках не рахуються.",
-  "Good elves build a road from the house to the gold, hidden in one of three chests. Bad elves secretly get in the way, and nobody knows who they are until the end. Each turn you play or discard one card and draw a new one. A road must fit all the cards next to it. With a broken shovel you cannot build; a new one can go to someone else or to yourself. Reach the gold and the good elves win. When the deck runs out, the bad elves win at once, cards in hand do not count."
+ "Добрые ведут дорогу от домика к золоту, оно в одном из трёх сундуков. Злые тайно мешают, и до конца никто не знает, кто они. За ход играешь или сбрасываешь одну карту и берёшь новую. Карту можно повернуть любой стороной, но хотя бы одним краем она должна продолжать дорогу. Со сломанной лопатой строить нельзя, новую можно дать другому или себе. Дошли до золота, победили добрые. Кончилась колода, сразу победили злые, карты на руках не считаются.": [
+  "Добрі ведуть дорогу від будиночка до золота, воно в одній з трьох скринь. Злі таємно заважають, і до кінця ніхто не знає, хто вони. За хід граєш або скидаєш одну картку й береш нову. Картку можна повернути будь-яким боком, але хоча б одним краєм вона має продовжувати дорогу. Зі зламаною лопатою будувати не можна, нову можна дати іншому або собі. Дійшли до золота, перемогли добрі. Скінчилася колода, одразу перемогли злі, картки на руках не рахуються.",
+  "Good elves build a road from the house to the gold, hidden in one of three chests. Bad elves secretly get in the way, and nobody knows who they are until the end. Each turn you play or discard one card and draw a new one. You can turn a card any way, but at least one side must continue the road. With a broken shovel you cannot build; a new one can go to someone else or to yourself. Reach the gold and the good elves win. When the deck runs out, the bad elves win at once, cards in hand do not count."
  ],
  "смотрит": [
   "дивиться",
@@ -959,8 +959,8 @@
   "Жоден не підійшов, ніхто не скидає",
   "None fit, nobody drops a card"
  ],
- "Перевернуть карту": [
-  "Перевернути картку",
+ "Повернуть карту": [
+  "Повернути картку",
   "Turn the card"
  ]
 }
