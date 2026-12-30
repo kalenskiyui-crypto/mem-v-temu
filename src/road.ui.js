@@ -16,6 +16,17 @@ const rChest=st=>rItem(st),rBig=st=>rItem(st,st==='gold'?'#FFE27A':'#A9C98F');
 const rElf=(b,n=0)=>{const k=n===-1?8:(b?[0,1,2,6]:[3,4,5,7])[Math.abs(n)%4],p=v=>((v*1.03+.015)/2.09*100).toFixed(2)+'%';return `<span class="rt elf" style="background-position:${p(k%3)} ${p(k/3|0)}"></span>`};
 const rCard=(art,name,c='')=>`<span class="rc ${c}"><span class="rca">${art}</span><span class="rcn">${esc(name)}</span></span>`;
 
+/* лопата и поджог видны всем: большая картинка появляется посреди экрана и улетает на игрока или на кусок дороги.
+   Пока летит, цель показываем прежней: дорога ещё целая, лопата ещё на месте */
+let rfly=null;
+function rFlyGo(l,q){if(rfly)rfly.g.remove();const g=document.createElement('div'),F=rfly={l,g,k:l.k==='burn'?q.cells[l.c]:null,lock:l.to?q.ps[l.to]?.lock:0};g.className='rflyer';g.innerHTML=rItem(l.k);document.body.append(g);
+ const on=()=>rfly===F&&rR()&&!$('#road').hidden,s=g.offsetWidth,cx=innerWidth/2-s/2,cy=innerHeight*.44-s/2,at=(x,y,k,a)=>`translate(${x}px,${y}px) scale(${k}) rotate(${a}deg)`,mid=at(cx,cy,1,0),fin=()=>{g.remove();if(rfly!==F)return;rfly=null;if(!rR())return;beep(l.k==='burn'?[300,180]:l.k==='lock'?[220,160]:[440,660],.09);render();const e=tgt();if(e)e.animate(l.k==='burn'?[{background:'#FF9A2E',boxShadow:'0 0 34px 16px rgba(255,140,30,.95)',offset:0},{background:'#FFD84D',boxShadow:'0 0 20px 8px rgba(255,190,60,.7)',offset:.4},{}]:[{transform:'none'},{transform:'translate(-5px,3px) rotate(-6deg)'},{transform:'translate(5px,0) rotate(5deg)'},{transform:'none'}],{duration:l.k==='burn'?700:420,easing:'ease-out'})},
+ tgt=()=>l.k==='burn'?$(`[data-cell="${l.c}"]`):$(`#strip3 [data-p="${l.to}"]`);
+ beep([523,392],.06);g.style.transform=mid;
+ g.animate([{transform:at(cx,cy,.2,-25),opacity:0},{transform:at(cx,cy,1.12,6),opacity:1,offset:.35},{transform:mid,opacity:1,offset:.5},{transform:at(cx,cy,1.04,-3),offset:.75},{transform:mid,opacity:1}],{duration:850,easing:'ease-out'}).onfinish=()=>{const e=on()&&tgt();if(!e)return fin();
+  const b=(e.querySelector('.av')||e).getBoundingClientRect(),k=Math.max(.16,b.width*1.05/s),x=b.left+b.width/2-s/2,y=b.top+b.height/2-s/2;
+  g.animate([{transform:mid},{transform:at(cx-(x-cx)*.06,cy-(y-cy)*.06,1.08,-10),offset:.22},{transform:at(x,y,k,l.k==='burn'?0:360)}],{duration:calm?250:650,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).onfinish=fin}}
+
 /* конец партии не сразу: 1 = медленно показываем последний ход, 2 = открываем сундуки, 3 = окно победы */
 let rf=null;const rStep=()=>V.ph!=='roadend'?0:!rf?3:Date.now()<rf.a?1:Date.now()<rf.b?2:3;
 let rs=null,rp=null,rno=-1,rdl=0,rseen='',rlog=0; // выбранная карта, место на поле, ход, таймер
@@ -31,19 +42,19 @@ function rCells(){const r=rR(),h=r.hand.find(x=>x.i===rs);if(!h||!rMine())return
 function onRoad(old,o){const r=o.r,q=old&&old.r;rdl=r.lim&&o.ph==='road'?Date.now()+r.left:0;if(r.no!==rno||o.ph!=='road'){rno=r.no;rs=rp=null}if(o.ph!=='roadend'&&rf){rf.t.forEach(clearTimeout);rf=null}
  if(!q||old.ph==='lobby'||old.ph==='roadend'&&o.ph==='road'){rlog=0;rfl={};if(o.ph==='road')setTimeout(rRole,300);return}
  if(o.ph==='road'&&r.turn===o.me&&q.turn!==o.me)beep([523,659],.1);
- const l=r.log.at(-1);if(l&&l.n!==q.log.at(-1)?.n)beep(l.k==='burn'?[300,180]:l.k==='lock'?[220,160]:l.k==='empty'?[330,220]:[260],.08);
+ const l=r.log.at(-1);if(l&&l.n!==q.log.at(-1)?.n){if(['lock','key','burn'].includes(l.k))rFlyGo(l,q);else beep(l.k==='empty'?[330,220]:[260],.08)}
  if(old.ph==='road'&&o.ph==='roadend'){$('#pop').hidden=true;const me=r.ps[o.me],win=me&&me.bad===(r.win==='bad'),was=q.log.at(-1)?.n||0,m=r.log.filter(x=>x.n>was&&!['gold','empty'].includes(x.k)).at(-1),p1=m&&m.k==='put'?2800:m?1800:300,p2=p1+2000;
-  rf={a:Date.now()+p1,b:Date.now()+p2,m,goals:q.goals,sc:Object.fromEntries(old.players.map(p=>[p.id,p.score])),t:[setTimeout(()=>{beep(r.win==='good'?[392,523,659]:[330,262],.12);render()},p1+20),setTimeout(()=>{confetti(win?260:90);beep(win?[523,659,784,1046]:[392,330,262],.14);render()},p2+20)]};return}
+  rf={a:Date.now()+p1,b:Date.now()+p2,m,goals:q.goals,sc:Object.fromEntries(old.players.map(p=>[p.id,p.score])),t:[setTimeout(()=>{beep(r.win==='good'?[392,523,659]:[330,262],.12);render()},p1+20),setTimeout(()=>{confetti(win?260:90);cry(r.win);render()},p2+20)]};return}
  if(o.ph==='road')r.goals.forEach((g,i)=>{if(!g.o&&g.g!==null&&q.goals[i].g===null)pop(`<div class="panel rpop"><div class="big1a">${rBig(g.g?'gold':'empty')}</div><h2>${T(g.g?'Золото здесь!':'Здесь пусто, только жаба')}</h2><p class="mut">${T('Видишь это только ты. Можешь рассказать остальным, а можешь и соврать.')}</p><button class="btn" data-x="1">${T('Понятно')}</button></div>`)})}
 function rRole(){const r=rR();if(!r)return;if(r.bad===null)return pop(`<div class="panel rpop"><h2>${T('Игра уже идёт')}</h2><p class="mut">${T('Посмотри, чем закончится, в следующую войдёшь со всеми.')}</p><button class="btn" data-x="1">${T('Понятно')}</button></div>`);
  pop(`<div class="panel rpop"><p class="mut">${T('Только для тебя. Если показываешь экран, отвернись!')}</p><div class="big1a">${rElf(r.bad,V.me)}</div><h2>${T(r.bad?'Ты злой эльф':'Ты добрый эльф')}</h2><p>${T(r.bad?'Не дай дороге дойти до золота. Строй тупики, поджигай, ломай лопаты, но не попадись.':'Доведите дорогу от домика до сундука с золотом. Кто-то среди вас мешает.')}</p><p class="mut">${T('Злых эльфов в игре: {0}',r.evil)}</p><button class="btn" data-x="1">${T('Понятно')}</button></div>`)}
 const rHow=()=>`<div class="how">${[[rElf(false,0),'Добрые ведут дорогу от домика к золоту. Оно в одном из трёх сундуков.'],[rElf(true,0),'Злые тайно мешают. Кто злой, узнаете только в конце.'],[rTile('nes',0),'За ход одна карта: положи её или сбрось. Дорога должна сойтись с соседними картами.'],[rItem('lock','#F7C6B8'),'Сломали лопату? Строить нельзя, пока не получишь новую.'],[rItem('gold','#FFE9A8'),'Дошли до золота, победили добрые. Кончилась колода, победили злые.']].map(([p,t])=>`<div><i>${p}</i><p>${T(t)}</p></div>`).join('')}</div>`;
 function roadView(){const r=rR(),st=rStep(),end=st===3,mine=rMine(),q=r.ps[V.me];
  const tp=V.players.find(p=>p.id===r.turn);
- setH($('#strip3'),V.players.map(p=>{const x=r.ps[p.id],t=st<2&&p.id===r.turn,bad=end&&x&&x.bad;const lh=r.log.at(-1);return `<button class="chip ${t?'j':''} ${lh&&lh.to===p.id&&(lh.k==='lock'||lh.k==='key')?'bonk':''} ${bad?'win':''} ${p.on?'':'off'}" data-p="${p.id}">${avi(p.av)}<span><b>${esc(p.name)}${p.id===V.me?'<i>'+T(' (ты)')+'</i>':''}</b><small>${!p.on?T('не в сети'):!x?T('смотрит'):x.lock?T('без лопаты'):t?T('ходит'):T('в игре')}</small></span>${x&&x.lock?`<span class="rl" role="img" aria-label="${T('без лопаты')}">${rItem('lock')}</span>`:''}${x?`<span class="sc">${st===1||st===2?rf.sc[p.id]??p.score:p.score}</span>`:''}</button>`}).join(''));
- {const S=$('#strip3'),e=S.querySelector('.j');if(e&&S._t!==r.no){S._t=r.no;S.scrollTo({left:e.offsetLeft-S.clientWidth/2+e.offsetWidth/2,behavior:'smooth'})}}
+ setH($('#strip3'),V.players.map(p=>{const x=rfly&&rfly.l.to===p.id&&r.ps[p.id]?{...r.ps[p.id],lock:rfly.lock}:r.ps[p.id],t=st<2&&p.id===r.turn,bad=end&&x&&x.bad;return `<button class="chip ${t?'j':''} ${bad?'win':''} ${p.on?'':'off'}" data-p="${p.id}">${avi(p.av)}<span><b>${esc(p.name)}${p.id===V.me?'<i>'+T(' (ты)')+'</i>':''}</b><small>${!p.on?T('не в сети'):!x?T('смотрит'):x.lock?T('без лопаты'):t?T('ходит'):T('в игре')}</small></span>${x&&x.lock?`<span class="rl" role="img" aria-label="${T('без лопаты')}">${rItem('lock')}</span>`:''}${x?`<span class="sc">${st===1||st===2?rf.sc[p.id]??p.score:p.score}</span>`:''}</button>`}).join(''));
+ {const S=$('#strip3'),to=rfly&&rfly.l.to,e=S.querySelector(to?`[data-p="${to}"]`:'.j'),kk=r.no+(to?'f':'');if(e&&S._t!==kk){S._t=kk;S.scrollTo({left:e.offsetLeft-S.clientWidth/2+e.offsetWidth/2,behavior:'smooth'})}}
  const sp=rCells(),al=rAll(r.hand.find(x=>x.i===rs));let g='';const last=st?rf&&rf.m:r.log.at(-1),nw=last&&last.k==='put'?last.c:-1,NW=st===1?'fin':st?'fin2':'nw',GG=st===1?rf.goals:r.goals;
- for(let y=RH-1;y>=0;y--)for(let x=0;x<RW;x++){const c=y*RW+x,gi=rGoal(c),k=r.cells[c],can=sp.has(c),pv=rp&&rp.c===c,h=r.hand.find(z=>z.i===rs);let in_='';
+ for(let y=RH-1;y>=0;y--)for(let x=0;x<RW;x++){const c=y*RW+x,gi=rGoal(c),fk=rfly&&rfly.l.k==='burn'&&rfly.l.c===c&&rfly.k,k=r.cells[c]||fk,can=!fk&&sp.has(c),pv=rp&&rp.c===c,h=r.hand.find(z=>z.i===rs);let in_='';
   if(c===RS)in_=R_HOUSE;else if(gi>=0){const G=GG[gi];in_=(G.o?rArms(c):'')+rChest(G.g===null?'':G.g?'gold':'empty')+(!G.o&&G.g!==null?`<em>${T('знаешь ты')}</em>`:'')}else if(k)in_=rTile(k.t,k.f,c*7+k.by);else if(pv&&h&&rPath(h.t))in_=rTile(h.t,rp.f,c*7+V.me);
   g+=`<${can?'button type="button"':'div'} class="rcell ${in_?'':'e'} ${gi>=0?'goal':''} ${can?'can':''} ${pv?'pv':''} ${c===nw?NW:''} ${st===2&&gi>=0?'gop':''}" data-cell="${c}" ${can?`aria-label="${T('Клетка {0}',(RH-y)+'.'+(x+1))}"`:''}>${in_}${pv&&h&&!rPath(h.t)?`<i class="act">${rItem(h.t)}</i>`:''}${pv&&(al.get(c)||[]).length>1?`<i class="rot">${RROT}</i>`:''}</${can?'button':'div'}>`}
  setH($('#rb'),g);
@@ -77,13 +88,13 @@ let rhit=0;const rCurs={};
 function rCur(k){if(rCurs[k]!==undefined)return rCurs[k];const e=document.createElement('span');e.className='rit';document.body.append(e);const u=getComputedStyle(e).backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');e.remove();rCurs[k]='';
  const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=c.height=112;const s=m.height;c.getContext('2d').drawImage(m,IT[k]*s,0,s,s,0,0,112,112);const d=c.toDataURL(),a=`image-set(url("${d}") 2x) 10 46`;if(CSS.supports('cursor',a+',pointer'))rCurs[k]=a;else{const z=document.createElement('canvas');z.width=z.height=56;z.getContext('2d').drawImage(c,0,0,56,56);rCurs[k]=`url("${z.toDataURL()}") 10 46`}if(rR())roadView()};m.src=u;return''}
 function rTray(h){const k=h&&rMine()&&(h.t==='lock'||h.t==='key')?h.t:'',a=k?rWhoL(k):[],up=!!a.length,e=$('#rtray'),R=$('#road');
- if(up)setH(e,`<div class="rwho">${a.map(p=>`<button type="button" data-rto="${p.id}">${avi(p.av)}<i class="rhit">${rItem(k)}</i><span>${esc(p.name)}${p.id===V.me?T(' (ты)'):''}</span></button>`).join('')}</div>`);
+ if(up)setH(e,`<div class="rwho">${a.map(p=>`<button type="button" data-rto="${p.id}">${avi(p.av)}<span>${esc(p.name)}${p.id===V.me?T(' (ты)'):''}</span></button>`).join('')}</div>`);
  e.classList.toggle('up',up);e.inert=!up;const c=up?rCur(k):'';R.classList.toggle('aim',!!c);if(c)R.style.setProperty('--cur',c)}
 function roadClick(t,d){const r=rR();if(!r)return false;const h=r.hand.find(x=>x.i===rs),no=r.no;
  if(d.role){rRole();return true}
  if(d.rh){rs=rs===+d.rh?null:+d.rh;rp=null;beep([400],.04);render();return true}
  if(d.cell!==undefined&&h){const c=+d.cell,f=rCells().get(c);if(!f)return true;if(rp&&rp.c===c){if((rAll(h).get(c)||[]).length>1)rTurn(h);return true}rp={c,f:f[0]};if(rPath(h.t))rfl[h.i]=f[0];beep([480],.04);render();return true}
- if(d.rto&&h){if(rhit)return true;rhit=1;t.closest('[data-rto]').classList.add('hit',h.t);beep(h.t==='lock'?[220,160]:[440,660],.09);setTimeout(()=>{rhit=0;act({k:h.t,i:h.i,to:+d.rto,no})},480);return true}
+ if(d.rto&&h){if(rhit)return true;rhit=1;t.closest('[data-rto]').classList.add('hit',h.t);setTimeout(()=>{rhit=0;act({k:h.t,i:h.i,to:+d.rto,no})},140);return true}
  if(d.r==='turn'&&h){rTurn(h);return true}
  if(d.r==='toss'&&h){act({k:'toss',i:h.i,no});return true}
  if(d.r==='go'&&h){if(rPath(h.t)&&rp)act({k:'put',i:h.i,c:rp.c,f:rp.f,no});else if(h.t==='burn'&&rp)act({k:'burn',i:h.i,c:rp.c,no});else if(h.t==='eye'&&rp)act({k:'eye',i:h.i,g:rGoal(rp.c),no});return true}
@@ -111,3 +122,16 @@ addEventListener('pointermove',e=>{const D=rDrag;if(!D||e.pointerId!==D.id)retur
  if(rs!==D.h.i)return rDragEnd(false,e);rDragPos(e)});
 addEventListener('pointerup',e=>{const D=rDrag;if(!D||e.pointerId!==D.id)return;if(D.g){rDragPos(e);const st=z=>{z.stopPropagation();z.preventDefault()};document.addEventListener('click',st,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',st,true),0)}rDragEnd(true,e)});
 addEventListener('pointercancel',e=>{if(rDrag&&e.pointerId===rDrag.id)rDragEnd(false,e)});
+/* голоса эльфов в конце партии: гласная получается из пилы через три полосы, как у настоящего голоса.
+   v: когда, сколько длится, высота (точки [доля, Гц]), гласная (точки [доля, F1, F2, F3]), громкость, дрожание, сторона */
+function rVoice(c,out,{t,d,f,w,g=1,vib=5,pan=0}){const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),e=c.createGain(),p=c.createStereoPanner();o.type='sawtooth';l.frequency.value=vib;lg.gain.value=f[0][1]*.022;l.connect(lg).connect(o.frequency);
+ o.frequency.setValueAtTime(f[0][1],t);for(const[k,v]of f.slice(1))o.frequency.linearRampToValueAtTime(v,t+d*k);
+ [1,.55,.22].forEach((a,i)=>{const b=c.createBiquadFilter(),q=c.createGain();b.type='bandpass';b.Q.value=[5,8,9][i];b.frequency.setValueAtTime(w[0][i+1],t);for(const m of w.slice(1))b.frequency.linearRampToValueAtTime(m[i+1],t+d*m[0]);q.gain.value=a;o.connect(b).connect(q).connect(e)});
+ const up=Math.min(.05,d*.25);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+up);e.gain.setValueAtTime(g,t+d*.6);e.gain.linearRampToValueAtTime(0,t+d);p.pan.value=pan;e.connect(p).connect(out);o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05)}
+function rBreath(c,out,t,d,fr,q,g){const n=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),b=c.createBiquadFilter(),e=c.createGain();s.buffer=n;b.type='bandpass';b.frequency.value=fr;b.Q.value=q;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+d*.25);e.gain.linearRampToValueAtTime(0,t+d);s.connect(b).connect(e).connect(out);s.start(t)}
+function rCry(c,t0,w){const R=(a,b)=>a+Math.random()*(b-a),out=c.createGain(),cp=c.createDynamicsCompressor(),v=c.createGain();out.connect(cp).connect(v).connect(c.destination);
+ if(w==='good'){out.gain.value=.16;v.gain.value=1.1; /* толпа добрых: короткое «Ва!», ещё одно и длинное «Ва-а-а!» */
+  [[0,.34],[.48,.34],[.96,1.7]].forEach(([s,D],j)=>{for(let i=0;i<13;i++){const b=R(270,560),t=t0+s+R(0,.09),d=D*R(.85,1.1),k=R(.92,1.12),L=j===2;rVoice(c,out,{t,d,f:L?[[0,b*.8],[.12,b*1.18],[.55,b*1.12],[1,b*.72]]:[[0,b*.82],[.35,b*1.15],[1,b*.85]],w:[[0,330*k,720*k,2500*k],[L?.06:.22,880*k,1420*k,2900*k],[1,760*k,1300*k,2800*k]],g:R(.5,1),vib:R(4.5,7.5),pan:R(-.8,.8)})}rBreath(c,out,t0+s,D*1.05,1500,.7,j===2?.3:.22)})}
+ else{out.gain.value=.5;v.gain.value=.88; /* ехидное «хи-хи-хи» двух злых */
+  [[0,560,9,.145,-.35,1],[.62,430,8,.16,.4,.75]].forEach(([s,b,n,st,pan,g])=>{let t=t0+s;for(let i=0;i<n;i++){const L=i===n-1,f=b*(i%3===0?1.16:i%3===1?1.05:.95)*(1-i*.022),d=L?.42:.095;rBreath(c,out,t,.055,2700,1.2,.5*g);rVoice(c,out,{t:t+.04,d,f:[[0,f*1.08],[.3,f*1.12],[1,f*(L?.62:.86)]],w:[[0,330,2450,3300],[1,300,2550,3400]],g,vib:L?11:7,pan});t+=st}})}}
+const cry=w=>{if(mute)return;try{ac=ac||new AudioContext();ac.resume&&ac.resume();rCry(ac,ac.currentTime+.05,w)}catch(e){}};
