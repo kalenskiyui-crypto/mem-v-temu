@@ -2,14 +2,18 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
+from eyes import fix
 R = Path(__file__).parent; S = 320; C = 256
 im = Image.open(R / "elf/items.jpg").convert("RGB")
+# сундуки отдельным листом 2x2, вид спереди
+ch = fix("chests", Image.open(R / "elf/chests.jpg"))
 # дом, сундук, золото, жаба, лопата, ключ, огонь, лупа, новая лопата
 SIZE = [.98, .9, .98, .98, .92, .92, .96, .92, .92]
 out = Image.new("RGBA", (C * 9, C))
 for i in range(9):
     x, y = i % 3, i // 3
-    a = np.asarray(im.crop((x * S + 3, y * S + 3, x * S + S - 3, y * S + S - 3))).astype(float)
+    q = {1: (22, 22), 2: (482, 22), 3: (22, 482)}.get(i)
+    a = np.asarray(ch.crop((*q, q[0] + 450, q[1] + 450)) if q else im.crop((x * S + 3, y * S + 3, x * S + S - 3, y * S + S - 3))).astype(float)
     m = np.minimum(a[..., 0], a[..., 2]) - a[..., 1]
     core = m > (60 if i == 5 else 125)
     near = np.asarray(Image.fromarray((core * 255).astype("uint8")).filter(ImageFilter.MaxFilter(7))) > 0
@@ -22,11 +26,11 @@ for i in range(9):
     c[..., 0] -= ex; c[..., 2] -= ex
     t = Image.fromarray(np.dstack([c, al * 255]).astype("uint8"), "RGBA")
     t = t.crop(Image.fromarray(((al > .3) * 255).astype("uint8")).getbbox())
-    f = C * SIZE[i] / max(t.size); t = t.resize((round(t.width * f), round(t.height * f)), Image.LANCZOS)
+    f = C * .98 / 386 if q else C * SIZE[i] / max(t.size); t = t.resize((round(t.width * f), round(t.height * f)), Image.LANCZOS)
     out.alpha_composite(t, (i * C + (C - t.width) // 2, (C - t.height) // 2))
 out.save(R.parent / "src/items.webp", quality=84, method=6)
 from PIL import ImageDraw
-e = Image.open(R / "elf/elves.jpg").convert("RGB"); o = Image.new("RGB", (S * 3, S * 3))
+e = fix("elves", Image.open(R / "elf/elves.jpg")); o = Image.new("RGB", (S * 3, S * 3))
 for i in range(9):
     x, y = i % 3, i // 3
     t = e.crop((x * S + 3, y * S + 3, x * S + S - 3, y * S + S - 3)).resize((S, S), Image.LANCZOS)
