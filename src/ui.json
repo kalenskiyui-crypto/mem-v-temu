@@ -959,10 +959,6 @@
   "Повернути картку",
   "Turn the card"
  ],
- "Добрые ведут дорогу от домика к золоту. Оно в одном из трёх сундуков.": [
-  "Добрі ведуть дорогу від будиночка до золота. Воно в одній з трьох скринь.",
-  "Good elves build a road from the house to the gold. It is in one of three chests."
- ],
  "Злые тайно мешают. Кто злой, узнаете только в конце.": [
   "Злі таємно заважають. Хто злий, дізнаєтесь лише в кінці.",
   "Bad elves secretly get in the way. You find out who they are only at the end."
@@ -982,5 +978,9 @@
  "Сюда подходит только так": [
   "Сюди підходить лише так",
   "It only fits this way here"
+ ],
+ "Добрые ведут дорогу от домика к золоту. Оно в одном из трёх сундуков, подойти к ним можно только снизу.": [
+  "Добрі ведуть дорогу від будиночка до золота. Воно в одній з трьох скринь, підійти до них можна лише знизу.",
+  "Good elves build a road from the house to the gold. It is in one of three chests, and you can only reach them from below."
  ]
 }

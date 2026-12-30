@@ -7,7 +7,7 @@ const RT={ns:[1,0,1,0,1],ew:[0,1,0,1,1],ne:[1,1,0,0,1],nw:[1,0,0,1,1],nes:[1,1,1
 const RPOOL={ns:4,ew:3,ne:4,nw:5,nes:5,new:5,x:5,dns:1,dew:1,dne:1,dnw:1,dnes:1,dnew:1,dx:3,lock:9,key:9,burn:3,eye:6};
 const REVIL=n=>n<5?1:n<7?2:n<10?3:n<12?4:5;
 /* размер колоды подобран на ботах (size.js), чтобы добрые и злые выигрывали примерно поровну; на руках 6, 5 или 4 карты */
-const RSIZE=n=>({3:44,4:40,5:60,6:52,7:71,8:59,9:58,10:67,11:70,12:79})[n]||67,RHAND=n=>n<6?6:n<8?5:4;
+const RSIZE=n=>({3:52,4:47,5:78,6:62,7:95,8:73,9:67,10:82,11:78,12:94})[n]||67,RHAND=n=>n<6?6:n<8?5:4;
 const rPath=t=>t in RT;
 /* f: сколько раз карту повернули на четверть по часовой */
 const rEd=(t,f)=>{const a=RT[t],k=(f|0)&3;return[0,1,2,3].map(d=>a[(d-k+4)&3])};
@@ -15,19 +15,21 @@ const rEd=(t,f)=>{const a=RT[t],k=(f|0)&3;return[0,1,2,3].map(d=>a[(d-k+4)&3])};
 const rRots=t=>{const u=new Set();return[0,1,2,3].filter(f=>{const k=rEd(t,f).join();return!u.has(k)&&u.add(k)})};
 const rNb=(c,d)=>{const x=c%RW,y=c/RW|0;return d===0?(y<RH-1?c+RW:-1):d===1?(x<RW-1?c+1:-1):d===2?(y>0?c-RW:-1):x>0?c-1:-1};
 const rGoal=c=>RG.indexOf(c);
+/* между сундуками строить нельзя, а сам сундук всегда тупик: к каждому дорога подходит только снизу */
+const rGap=c=>c>=RW*(RH-1)&&rGoal(c)<0;
 /* куда уже дошла дорога от старта; cells: {клетка:{t,f}}, open: какие сундуки уже открыты и пусты */
-function rReach(cells,open){const seen=new Set([RS]),q=[RS],hit=new Set();while(q.length){const c=q.pop(),k=cells[c],g=rGoal(c),e=c===RS||g>=0?[1,1,1,1]:rEd(k.t,k.f);
-  if(k&&!RT[k.t][4])continue;for(let d=0;d<4;d++){if(!e[d])continue;const n=rNb(c,d);if(n<0||seen.has(n))continue;const gi=rGoal(n);if(gi>=0){if(open[gi]){seen.add(n);q.push(n)}else hit.add(gi);continue}
+function rReach(cells,open){const seen=new Set([RS]),q=[RS],hit=new Set();while(q.length){const c=q.pop(),k=cells[c],e=c===RS?[1,1,1,1]:rEd(k.t,k.f);
+  if(k&&!RT[k.t][4])continue;for(let d=0;d<4;d++){if(!e[d])continue;const n=rNb(c,d);if(n<0||seen.has(n))continue;const gi=rGoal(n);if(gi>=0){hit.add(gi);continue}
    const m=cells[n];if(m&&rEd(m.t,m.f)[(d+2)%4]){seen.add(n);q.push(n)}}}
  return{seen,hit}}
 /* правило из книжки «Лиходій Лакі», стр. 8: карта продолжает дорогу от домика, и все её края сходятся с соседями: дорога к дороге, трава к траве.
    Карты у нас квадратные, поэтому крутить их можно на все четыре стороны */
-function rFits(cells,open,seen,t,f,c){if(cells[c]||c===RS||rGoal(c)>=0)return 0;const e=rEd(t,f);let link=0;for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0)continue;const g=rGoal(n),m=cells[n];
-  if(g>=0){if(open[g]&&seen.has(n)&&e[d])link=1;continue}if(n!==RS&&!m)continue;const o=n===RS?1:rEd(m.t,m.f)[(d+2)%4];if(o!==e[d])return 0;if(o&&seen.has(n)&&(n===RS||RT[m.t][4]))link=1}return link}
+function rFits(cells,open,seen,t,f,c){if(cells[c]||c===RS||rGoal(c)>=0||rGap(c))return 0;const e=rEd(t,f);let link=0;for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0||rGoal(n)>=0)continue;const m=cells[n];
+  if(n!==RS&&!m)continue;const o=n===RS?1:rEd(m.t,m.f)[(d+2)%4];if(o!==e[d])return 0;if(o&&seen.has(n)&&(n===RS||RT[m.t][4]))link=1}return link}
 const rSpots=(cells,open,t)=>{const{seen}=rReach(cells,open),r=[],F=rRots(t);for(let c=0;c<RW*RH;c++)for(const f of F){if(rFits(cells,open,seen,t,f,c))r.push({c,f})}return r};
 /* сколько карт примерно осталось до сундуков want */
-function rDist(cells,open,want){const{seen,hit}=rReach(cells,open);if(want.some(g=>hit.has(g)))return 0;const D=new Map(),q=[];for(const c of seen){const k=cells[c],e=c===RS||rGoal(c)>=0?[1,1,1,1]:rEd(k.t,k.f);if(k&&!RT[k.t][4])continue;for(let d=0;d<4;d++){const n=rNb(c,d);if(e[d]&&n>=0&&!cells[n]&&n!==RS&&rGoal(n)<0&&!D.has(n)){D.set(n,1);q.push(n)}}}
- for(let i=0;i<q.length;i++){const c=q[i],v=D.get(c);for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0)continue;const g=rGoal(n);if(g>=0){if(want.includes(g))return v;continue}if(!cells[n]&&n!==RS&&!D.has(n)){D.set(n,v+1);q.push(n)}}}return 30}
+function rDist(cells,open,want){const{seen,hit}=rReach(cells,open);if(want.some(g=>hit.has(g)))return 0;const D=new Map(),q=[];for(const c of seen){const k=cells[c],e=c===RS?[1,1,1,1]:rEd(k.t,k.f);if(k&&!RT[k.t][4])continue;for(let d=0;d<4;d++){const n=rNb(c,d);if(e[d]&&n>=0&&!cells[n]&&n!==RS&&rGoal(n)<0&&!rGap(n)&&!D.has(n)){D.set(n,1);q.push(n)}}}
+ for(let i=0;i<q.length;i++){const c=q[i],v=D.get(c);for(let d=0;d<4;d++){const n=rNb(c,d);if(n<0)continue;const g=rGoal(n);if(g>=0){if(want.includes(g))return v;continue}if(!cells[n]&&n!==RS&&!rGap(n)&&!D.has(n)){D.set(n,v+1);q.push(n)}}}return 30}
 const ROAD={
  rOpen(){return this.s.r.goals.map(g=>g.o&&!g.g)},
  rStart(){const s=this.s,ids=shuf(s.players.map(p=>p.id)),n=ids.length,bad=new Set(ids.slice(0,REVIL(n))),gold=rnd(3);if(s.ph!=='roadend')s.players.forEach(p=>p.score=0);
