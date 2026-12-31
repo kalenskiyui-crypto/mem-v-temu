@@ -77,7 +77,7 @@ def css(source):
 
 
 def font(b64):
-    f = TTFont(io.BytesIO(base64.b64decode(b64)))
+    f = TTFont(io.BytesIO(base64.b64decode(b64)), recalcTimestamp=False)
     g = f["glyf"]
     f["COLR"] = buildCOLR({n: [(n, 0)] for n in f.getGlyphOrder() if n != ".notdef" and g[n].numberOfContours}, version=0)
     f["CPAL"] = buildCPAL([[(*rgb(INK), 1)]])

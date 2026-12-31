@@ -247,6 +247,21 @@ h1.lg{font-size:clamp(46px,6.4vw,86px)}
 .tdl i{flex:none;display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:#fff}.tdl .on i{background:var(--y)}.tdl i svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.tdl .on i svg{visibility:visible}
 .seg.eq{display:grid;grid-auto-flow:column;grid-auto-columns:auto}.seg.eq button{min-height:46px;padding:7px 6px;line-height:1.2}@media(max-width:420px){.seg.eq button{font-size:14.5px;letter-spacing:-.01em}}
 .mob{padding:16px 2px 0}
+.rendw{display:flex;flex-direction:column;align-items:center;width:100%;max-width:560px;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}.rendw>.panel{display:flex;flex-direction:column;min-height:0;z-index:1;overflow:hidden}.rendl{flex:0 1 auto;min-height:96px;overflow:auto;margin:14px 0}.rendw .bar{flex:none}@media(max-width:560px){.rendw>.panel{padding:20px 18px}.rendw h2{font-size:27px!important}}
+.wn{display:flex;justify-content:center;flex:none;margin-bottom:-3px;--w:clamp(104px,min(27vw,21vh),158px)}.wf{position:relative;width:var(--w);height:var(--w);margin:0 calc(var(--w)*-.03);transform-origin:50% 100%}.wf:nth-child(2){z-index:1}
+.wf i{position:absolute;inset:0;background:url(/*WIN*/) 0 0/600% 300% no-repeat}.wf i+i{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.rendw{animation:ovp .36s cubic-bezier(.2,1.4,.4,1)}.ov .rendw>.panel{animation:none}
+.wf{animation:wup .5s cubic-bezier(.2,1.5,.4,1) .25s backwards}.wf:nth-child(1){animation-delay:.4s}.wf:nth-child(3){animation-delay:.55s}
+.wf i{animation:2.6s step-end infinite}.g i:nth-child(1){animation-name:wa}.g i:nth-child(2){animation-name:wb}.g i:nth-child(3){animation-name:wc}
+.b i{animation-duration:2.2s}.b i:nth-child(1){animation-name:wd}.b i:nth-child(2){animation-name:we}.wf:nth-child(1) i{animation-delay:-.32s}.wf:nth-child(3) i{animation-delay:-1.45s}}
+@keyframes wup{from{translate:0 70%;opacity:0}}
+/* хлопки: ладони врозь и вместе четыре раза, потом подмигивает */
+@keyframes wa{0%,8.9%{visibility:visible;translate:0 0}9%,17.9%{visibility:hidden}18%,26.9%{visibility:visible}27%,35.9%{visibility:hidden}36%,44.9%{visibility:visible}45%,53.9%{visibility:hidden}54%,62.9%{visibility:visible}63%,99.9%{visibility:hidden}to{visibility:visible}}
+@keyframes wb{0%,8.9%{visibility:hidden}9%,17.9%{visibility:visible;translate:0 2%}18%,26.9%{visibility:hidden}27%,35.9%{visibility:visible;translate:0 2%}36%,44.9%{visibility:hidden}45%,53.9%{visibility:visible;translate:0 2%}54%,62.9%{visibility:hidden}63%,70.9%{visibility:visible;translate:0 2%}71%,90.9%{visibility:hidden}91%,99.9%{visibility:visible}to{visibility:hidden}}
+@keyframes wc{0%,70.9%{visibility:hidden}71%,90.9%{visibility:visible}91%,to{visibility:hidden}}
+/* хохот: плечи вверх и вниз шесть раз, потом ехидная ухмылка */
+@keyframes wd{0%,5.9%{visibility:visible}6%,11.9%{visibility:hidden}12%,17.9%{visibility:visible}18%,23.9%{visibility:hidden}24%,29.9%{visibility:visible}30%,35.9%{visibility:hidden}36%,41.9%{visibility:visible}42%,47.9%{visibility:hidden}48%,53.9%{visibility:visible}54%,59.9%{visibility:hidden}60%,68.9%{visibility:visible}69%,99.9%{visibility:hidden}to{visibility:visible}}
+@keyframes we{0%,5.9%{visibility:hidden}6%,11.9%{visibility:visible;translate:0 2.5%}12%,17.9%{visibility:hidden}18%,23.9%{visibility:visible;translate:0 2.5%}24%,29.9%{visibility:hidden}30%,35.9%{visibility:visible;translate:0 2.5%}36%,41.9%{visibility:hidden}42%,47.9%{visibility:visible;translate:0 2.5%}48%,53.9%{visibility:hidden}54%,59.9%{visibility:visible;translate:0 2.5%}60%,68.9%{visibility:hidden}69%,99.9%{visibility:visible;translate:0 2.5%}to{visibility:hidden}}
 </style><script>if(/SamsungBrowser/i.test(navigator.userAgent)&&self.CSS&&CSS.paintWorklet&&/^https?:$/.test(location.protocol)){document.documentElement.classList.add('sm');document.write('<link rel="stylesheet" href="sm.css?/*VER*/">')}</script></head><body>
 <button type="button" class="logo" id="logo" data-home="1"></button>
 <div class="tools" id="tools1"></div>
@@ -466,6 +481,13 @@ function sad(c,t0){const out=c.createGain(),cp=c.createDynamicsCompressor();cons
   for(const[ty,k,v]of[['sawtooth',1,.55],['sawtooth',1.006,.3],['square',.5,.12]]){const o=c.createOscillator(),a=c.createGain();o.type=ty;a.gain.value=v;o.frequency.setValueAtTime(f*k*.94,t);o.frequency.linearRampToValueAtTime(f*k,t+.07);if(L){o.frequency.setValueAtTime(f*k,t+.5);o.frequency.linearRampToValueAtTime(f*k*.86,t+d);const l=c.createOscillator(),q=c.createGain();l.frequency.value=6;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(f*k*.028,t+.45);l.connect(q).connect(o.frequency);l.start(t);l.stop(t+d)}o.connect(a).connect(w);o.start(t);o.stop(t+d)}
   w.connect(b).connect(g).connect(out);t+=d+.04});return t}
 const wah=()=>{if(mute)return;try{ac=ac||new AudioContext();ac.resume&&ac.resume();sad(ac,ac.currentTime+.05)}catch(e){}};
+/* тихие щелчки кнопок: короткий мягкий «тук». Точки: [когда, с какой высоты, до какой, сколько длится, громкость] */
+const TAPS={tap:[[0,640,360,.055,.17]],prev:[[0,560,330,.05,.16]],next:[[0,760,430,.05,.16]],pick:[[0,820,520,.05,.13]],go:[[0,520,330,.06,.17],[.075,780,520,.08,.14]],add:[[0,330,560,.09,.17],[.1,500,860,.11,.15]],rem:[[0,560,300,.12,.15]]};
+function tapS(c,t,k){for(const[w,a,b,d,g]of TAPS[k]){const o=c.createOscillator(),e=c.createGain(),t0=t+w;o.frequency.setValueAtTime(a,t0);o.frequency.exponentialRampToValueAtTime(b,t0+d);e.gain.setValueAtTime(0,t0);e.gain.linearRampToValueAtTime(g,t0+.004);e.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(e).connect(c.destination);o.start(t0);o.stop(t0+d+.01)}}
+const tap=(k='tap')=>{if(mute)return;try{ac=ac||new AudioContext();ac.resume&&ac.resume();tapS(ac,ac.currentTime+.005,k)}catch(e){}};
+/* звук есть у всех кнопок, кроме тех, у которых он свой: аватарки, карты и клетки дороги, выключатель звука, добавить и убрать игрока */
+document.addEventListener('click',e=>{const x=e.target;if(x.matches('input,textarea'))return;const t=x.closest('button,a.tile,label.btn');if(!t||t.disabled||t.matches('#avl,#avr,[data-rh],[data-cell],[data-tl=snd],[data-a=bot],#l1 [data-kick]'))return;
+ tap(t.matches('.tile,#create,[data-a=start],#invited .btn')?'go':t.matches('[data-set],[data-th]')?'pick':'tap')});
 function beep(fs,d=.09,ty='triangle'){if(mute)return;try{ac=ac||new AudioContext();let t=ac.currentTime;for(const f of fs){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7);t+=d}}catch(e){}}
 function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d');c.hidden=false;const W=c.width=innerWidth,H=c.height=innerHeight,C=['#FFE45C','#F7B8E0','#B3DAF8','#FFB595','#fff'],a=Array.from({length:n},()=>({x:Math.random()*W,y:-Math.random()*H*.6,v:3+Math.random()*4,s:7+Math.random()*9,r:Math.random()*6,c:C[rnd(5)]}));let f=0;const go=()=>{x.clearRect(0,0,W,H);for(const p of a){p.y+=p.v;p.r+=.1;x.save();x.translate(p.x+Math.sin(p.r)*14,p.y);x.rotate(p.r);x.fillStyle=p.c;x.strokeStyle='#2B1D2E';x.lineWidth=1.5;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.strokeRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}if(++f<190)requestAnimationFrame(go);else c.hidden=true};go()}
 
@@ -488,7 +510,7 @@ function onView(o){
  if(sel&&((o.ph==='play'&&!o.hand.includes(sel))||(o.ph==='reveal'&&!o.plays.some(x=>x.k===sel))||!['play','reveal'].includes(o.ph)))sel=null;
  if(o.ver!==VER||old&&old.ph!==o.ph&&['lobby','over'].includes(o.ph))newer();if(o.ph==='play'&&(!old||old.sit!==o.sit||old.round!==o.round)&&o.ver===VER)qMark(o.sit);
  if(!srv&&o.pics.some(i=>!pics[i])&&(!old||old.pics.length!==o.pics.length))setTimeout(hi,200);
- if(old){if(o.ph==='play'&&(old.round!==o.round||old.sit!==o.sit))beep([330,440,550]);
+ if(old){if(old.ph==='lobby'&&o.ph==='lobby'&&old.players.length!==o.players.length)tap(o.players.length>old.players.length?'add':'rem');if(o.ph==='play'&&(old.round!==o.round||old.sit!==o.sit))beep([330,440,550]);
   else if(o.ph==='play'&&o.plays.length>old.plays.length)beep([260],.07);
   else if(o.ph==='reveal'&&o.plays.filter(x=>x.m).length>old.plays.filter(x=>x.m).length)beep([500,700],.06);
   if(old.ph==='reveal'&&(o.ph==='result'||o.ph==='over')){if(o.win===o.me||o.ph==='over')confetti(o.ph==='over'?240:90);if(o.win)beep(o.win===o.me?[523,659,784,1046]:[523,659],.11);else wah()}}
@@ -728,7 +750,7 @@ const hc=()=>{const c=clean(location.hash);return c.length===10?c:''};
 $('#nm').value=name;me.set(name,av);$('#nm').addEventListener('input',()=>me.set($('#nm').value,av));
 /* аватарка: одна большая, листаем стрелками, пальцем или клавишами */
 const showAv=d=>{$('#stage').innerHTML=avi(av,d>0?'r':d<0?'l':'n')+`<span class="cnt">${av+1} / ${AVS.length}</span>`;};
-const turn=d=>{av=(av+d+AVS.length)%AVS.length;me.set($('#nm').value,av);showAv(d);beep([d>0?520:440],.05)};
+const turn=d=>{av=(av+d+AVS.length)%AVS.length;me.set($('#nm').value,av);showAv(d);tap(d>0?'next':'prev')};
 $('#avl').onclick=()=>turn(-1);$('#avr').onclick=()=>turn(1);showAv(0);
 {let x0=null;$('#stage').addEventListener('pointerdown',e=>{x0=e.clientX});addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>28)turn(d<0?1:-1)});
  document.addEventListener('keydown',e=>{if($('#home').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)})}
