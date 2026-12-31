@@ -1,3 +1,4 @@
+.sm :is(.chv,.tdl i svg){filter:url(#smi)}
 /* ручная часть для Samsung: лучи, обводка букв, значки */
 @property --bc{syntax:"<color>";inherits:false;initial-value:transparent}
 @property --bs{syntax:"*";inherits:false}
