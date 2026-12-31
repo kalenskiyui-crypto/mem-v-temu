@@ -1,0 +1,45 @@
+Когда на дейли спросили, что ты делал вчера | Коли на дейлі спитали, що ти робив учора | When they ask at the daily what you did yesterday
+Когда тимлид пишет «есть минутка?» | Коли тімлід пише «є хвилинка?» | When the team lead writes "got a minute?"
+Когда разработчик говорит «у меня всё работает» | Коли розробник каже «у мене все працює» | When the developer says "it works on my machine"
+Когда код заработал, и ты не знаешь почему | Коли код запрацював, і ти не знаєш чому | When the code works and you do not know why
+Когда код не работает, и ты не знаешь почему | Коли код не працює, і ти не знаєш чому | When the code does not work and you do not know why
+Когда выкатил релиз в пятницу вечером | Коли викотив реліз у п'ятницю ввечері | When you deploy on Friday evening
+Когда прод упал, а ты в метро | Коли прод упав, а ти в метро | When production is down and you are on the subway
+Когда открыл свой код полугодовой давности | Коли відкрив свій код піврічної давнини | When you open your own code from six months ago
+Когда спросил «кто это писал?», и git blame показал тебя | Коли спитав «хто це писав?», і git blame показав тебе | When you ask "who wrote this?" and git blame shows you
+Когда исправил один баг и появилось семь | Коли виправив один баг і з'явилося сім | When you fix one bug and get seven new ones
+Когда три часа искал ошибку, а там лишняя запятая | Коли три години шукав помилку, а там зайва кома | When you hunt a bug for three hours and it is a comma
+Когда удалил базу и вспомнил, что это была не тестовая | Коли видалив базу і згадав, що це була не тестова | When you drop the database and it was not the test one
+Когда спросили, есть ли бэкап | Коли запитали, чи є бекап | When someone asks if there is a backup
+Когда нашёл ответ на Stack Overflow, и вопрос задал ты | Коли знайшов відповідь на Stack Overflow, і питання поставив ти | When you find the answer online and you were the one who asked
+Когда единственный ответ на форуме: «уже разобрался, спасибо» | Коли єдина відповідь на форумі: «вже розібрався, дякую» | When the only answer on the forum is "never mind, fixed it"
+Когда в комментарии написано «не трогать, иначе всё сломается» | Коли у коментарі написано «не чіпати, бо все зламається» | When the comment says "do not touch or everything breaks"
+Когда документация есть, но от позапрошлой версии | Коли документація є, але від позаминулої версії | When there is documentation, for a version from years ago
+Когда проект без документации, а автор уволился | Коли проєкт без документації, а автор звільнився | When there is no documentation and the author quit
+Когда оценил задачу в два часа, и прошла неделя | Коли оцінив завдання у дві години, і минув тиждень | When you estimated two hours and it has been a week
+Когда менеджер сказал «там же просто кнопку добавить» | Коли менеджер сказав «там же просто кнопку додати» | When the manager says "just add a button"
+Когда требования поменяли в день сдачи | Коли вимоги змінили в день здачі | When the requirements change on the delivery day
+Когда на код-ревью пришло 84 комментария | Коли на код-рев'ю прийшло 84 коментарі | When your code review comes back with 84 comments
+Когда на код-ревью написали «LGTM» через четыре секунды | Коли на код-рев'ю написали «LGTM» за чотири секунди | When your huge pull request gets "LGTM" in four seconds
+Когда конфликт слияния на две тысячи строк | Коли конфлікт злиття на дві тисячі рядків | When you get a merge conflict of two thousand lines
+Когда случайно запушил прямо в main | Коли випадково запушив прямо в main | When you push straight to main by accident
+Когда запушил пароль в открытый репозиторий | Коли запушив пароль у відкритий репозиторій | When you push a password to a public repo
+Когда тесты прошли с первого раза, и это подозрительно | Коли тести пройшли з першого разу, і це підозріло | When all tests pass the first time and that is suspicious
+Когда тесты упали, и ты удалил тесты | Коли тести впали, і ти видалив тести | When the tests fail so you delete the tests
+Когда тестировщик нашёл баг за минуту до релиза | Коли тестувальник знайшов баг за хвилину до релізу | When the tester finds a bug one minute before release
+Когда пользователь сделал то, чего не ожидал никто | Коли користувач зробив те, чого не очікував ніхто | When the user does something nobody expected
+Когда «это не баг, это фича» | Коли «це не баг, це фіча» | When "it is not a bug, it is a feature"
+Когда перезагрузил, и всё заработало | Коли перезавантажив, і все запрацювало | When you restart it and everything works
+Когда объяснил проблему резиновой уточке и сам всё понял | Коли пояснив проблему гумовій качечці і сам усе зрозумів | When you explain the bug to a rubber duck and solve it yourself
+Когда родственники просят починить принтер, ты же программист | Коли родичі просять полагодити принтер, ти ж програміст | When relatives ask you to fix the printer because you work in IT
+Когда двадцать минут придумываешь имя переменной | Коли двадцять хвилин вигадуєш назву змінної | When you spend twenty minutes naming a variable
+Когда нашёл в проекте переменную x2_new_final | Коли знайшов у проєкті змінну x2_new_final | When you find a variable called x2_new_final
+Когда вышел новый фреймворк, а старый ты так и не выучил | Коли вийшов новий фреймворк, а старий ти так і не вивчив | When a new framework is out and you never learned the old one
+Когда в вакансии для джуна просят пять лет опыта | Коли у вакансії для джуна просять п'ять років досвіду | When the junior job needs five years of experience
+Когда на собеседовании попросили развернуть дерево на доске | Коли на співбесіді попросили розвернути дерево на дошці | When they ask you to invert a tree on a whiteboard
+Когда нейросеть написала код, и теперь ты её адвокат | Коли нейромережа написала код, і тепер ти її адвокат | When AI wrote the code and now you have to defend it
+Когда node_modules весит больше, чем твоя жизнь | Коли node_modules важить більше, ніж твоє життя | When node_modules weighs more than your whole life
+Когда сервер лежит, и все смотрят на тебя | Коли сервер лежить, і всі дивляться на тебе | When the server is down and everyone looks at you
+Когда разбудили в четыре утра: «сайт не открывается» | Коли розбудили о четвертій ранку: «сайт не відкривається» | When they wake you at 4 a.m. because the site is down
+Когда легаси-код старше тебя | Коли легасі-код старший за тебе | When the legacy code is older than you
+Когда не можешь выйти из Vim | Коли не можеш вийти з Vim | When you cannot exit Vim

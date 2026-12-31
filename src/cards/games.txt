@@ -1,0 +1,40 @@
+Когда сказал «ещё одну катку» пять часов назад | Коли сказав «ще одну катку» п'ять годин тому | When you said "one more game" five hours ago
+Когда проиграл из-за лага, честно | Коли програв через лаг, чесно | When you lose because of lag, honestly
+Когда проиграл и сказал, что не разогрелся | Коли програв і сказав, що не розігрівся | When you lose and say you were not warmed up
+Когда вся команда винит хилера | Коли уся команда звинувачує хілера | When the whole team blames the healer
+Когда в команде четверо снайперов | Коли у команді четверо снайперів | When your team has four snipers
+Когда в чате написали «gg ez» | Коли у чаті написали «gg ez» | When the enemy writes "gg ez"
+Когда тебя обыграл девятилетний | Коли тебе обіграв дев'ятирічний | When a nine year old destroys you
+Когда мама зовёт есть посреди рейтингового боя | Коли мама кличе їсти посеред рейтингового бою | When mom calls you to dinner in the middle of a ranked match
+Когда мама просит поставить онлайн-игру на паузу | Коли мама просить поставити онлайн-гру на паузу | When mom asks you to pause an online game
+Когда босс остался с одним процентом здоровья | Коли у боса лишився один відсоток здоров'я | When the boss survives with one percent health
+Когда победил босса, и у него вторая фаза | Коли переміг боса, і в нього друга фаза | When you beat the boss and phase two begins
+Когда умер, а сохранение было три часа назад | Коли помер, а збереження було три години тому | When you die and your last save was three hours ago
+Когда игра дала тебе слишком много патронов | Коли гра дала тобі забагато патронів | When the game suddenly gives you a lot of ammo
+Когда заиграла музыка босса, а ты просто гулял | Коли заграла музика боса, а ти просто гуляв | When the boss music starts and you were just walking
+Когда всю игру бережёшь лучшее зелье и так и не выпил | Коли всю гру бережеш найкраще зілля і так і не випив | When you save the best potion for later and never use it
+Когда два часа создаёшь персонажа, а он весь в шлеме | Коли дві години створюєш персонажа, а він увесь у шоломі | When two hours in the character editor and he wears a helmet all game
+Когда игра просит обновление на 120 гигабайт | Коли гра просить оновлення на 120 гігабайтів | When the game needs a 120 GB update
+Когда взял отпуск ради игры, а сервера лежат | Коли взяв відпустку заради гри, а сервери лежать | When you took a day off for the release and the servers are down
+Когда игра вышла сырой, а ты сделал предзаказ | Коли гра вийшла сирою, а ти зробив передзамовлення | When you preordered and the game is broken
+Когда распродажа в Steam, а денег нет | Коли розпродаж у Steam, а грошей немає | When there is a Steam sale and you have no money
+Когда купил на распродаже сорок игр и играешь в старую | Коли купив на розпродажі сорок ігор і граєш у стару | When you buy forty games and play the old one
+Когда джойстик сломался сам, об стену | Коли джойстик зламався сам, об стіну | When the controller broke by itself, against the wall
+Когда отдал второй джойстик, а он не включён | Коли віддав другий джойстик, а він не ввімкнений | When you give your little brother an unplugged controller
+Когда микрофон включён, и вся команда слышит семью | Коли мікрофон увімкнений, і вся команда чує родину | When your mic is on and the team hears your family
+Когда кто-то в войсе жуёт чипсы | Коли хтось у войсі жує чипси | When someone eats chips on voice chat
+Когда друг сказал «прикрою» и ушёл за чаем | Коли друг сказав «прикрию» і пішов по чай | When your friend says "I'll cover you" and goes for tea
+Когда друг бросил тебя ради лута | Коли друг кинув тебе заради луту | When your friend leaves you for the loot
+Когда тебя воскресили, чтобы ты умер ещё раз | Коли тебе воскресили, щоб ти помер ще раз | When they revive you so you can die again
+Когда проиграл в игру, которую сам придумал | Коли програв у гру, яку сам вигадав | When you lose at a game you invented
+Когда объясняешь правила настолки сорок минут | Коли пояснюєш правила настілки сорок хвилин | When you explain the board game rules for forty minutes
+Когда в «Монополии» закончилась дружба | Коли у «Монополії» закінчилася дружба | When the friendship ends over Monopoly
+Когда в «Уно» получил плюс четыре от лучшего друга | Коли в «Уно» отримав плюс чотири від найкращого друга | When your best friend plays a plus four on you
+Когда кубик упал под диван на решающем броске | Коли кубик упав під диван на вирішальному кидку | When the dice rolls under the couch on the deciding throw
+Когда выпала единица, когда нужна была двойка | Коли випала одиниця, коли треба була двійка | When you roll a one when you need a two
+Когда в мафии ты мирный, но все голосуют за тебя | Коли у мафії ти мирний, але всі голосують за тебе | When you are innocent and everyone votes for you
+Когда в мафии ты мафия и начал краснеть | Коли у мафії ти мафія і почав червоніти | When you are the mafia and you start to blush
+Когда подсказка была на первом экране | Коли підказка була на першому екрані | When the hint was on the very first screen
+Когда прошёл игру и не знаешь, как жить дальше | Коли пройшов гру і не знаєш, як жити далі | When you finish the game and do not know what to do with your life
+Когда победил, и никто этого не видел | Коли переміг, і ніхто цього не бачив | When you win and nobody saw it
+Когда ведущий выбрал не твой мем | Коли ведучий обрав не твій мем | When the host picks someone else's meme

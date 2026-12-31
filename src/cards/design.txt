@@ -1,0 +1,53 @@
+Когда клиент пишет «давайте вернёмся к первому варианту» | Коли клієнт пише «давайте повернемось до першого варіанту» | When the client says "let's go back to the first version"
+Когда клиент просит «поиграть со шрифтами» | Коли клієнт просить «погратися зі шрифтами» | When the client asks you to "play with the fonts"
+Когда в пятницу в 17:55 прилетает «маленькая правочка» | Коли в п'ятницю о 17:55 прилітає «маленька правочка» | When a "tiny edit" lands on Friday at 5:55 pm
+Когда файл называется final_final_7_ТОЧНО_ФИНАЛ | Коли файл називається final_final_7_ТОЧНО_ФІНАЛ | When the file is called final_final_7_REALLY_FINAL
+Когда Figma зависла, а ты не помнишь, сохранилось ли | Коли Figma зависла, а ти не пам'ятаєш, чи збереглося | When Figma froze and you can't remember if it saved
+Когда клиент оплатил без единой правки | Коли клієнт оплатив без жодної правки | When the client paid without a single edit
+Когда клиент хочет «как у Apple», но за сто долларов | Коли клієнт хоче «як у Apple», але за сто доларів | When the client wants it "like Apple" for a hundred dollars
+Когда заказчик сказал «мой племянник сделал бы лучше» | Коли замовник сказав «мій племінник зробив би краще» | When the client says "my nephew would do it better"
+Когда «сделайте логотип побольше» уже в пятый раз | Коли «зробіть логотип побільше» вже вп'яте | When it's "make the logo bigger" for the fifth time
+Когда дизайн утвердили, и тут показали жене клиента | Коли дизайн затвердили, і тут показали дружині клієнта | When the design was approved, and then the client's wife saw it
+Когда увидел, что из твоего макета сделали разработчики | Коли побачив, що з твого макета зробили розробники | When you see what the developers did to your design
+Когда нашёл в макете ошибку через минуту после отправки | Коли знайшов у макеті помилку за хвилину після відправки | When you find a mistake one minute after sending
+Когда клиент прислал логотип в Word | Коли клієнт надіслав логотип у Word | When the client sends the logo in a Word file
+Когда клиент прислал логотип 40 на 40 пикселей | Коли клієнт надіслав логотип 40 на 40 пікселів | When the client sends a 40 by 40 pixel logo
+Когда клиент сказал «не то, но не знаю, что именно» | Коли клієнт сказав «не те, але не знаю, що саме» | When the client says "not this, but I don't know what"
+Когда клиент попросил «сделать вау» | Коли клієнт попросив «зробити вау» | When the client asks you to "make it pop"
+Когда клиент хочет красный, но не такой красный | Коли клієнт хоче червоний, але не такий червоний | When the client wants red, but not that red
+Когда клиент выбрал самый плохой вариант из трёх | Коли клієнт обрав найгірший варіант із трьох | When the client picks the worst of your three options
+Когда после двадцати правок вернулись к первому варианту | Коли після двадцяти правок повернулися до першого варіанта | When after twenty edits you are back to version one
+Когда клиент сам подвигал макет | Коли клієнт сам посовав макет | When the client moved things in the mockup himself
+Когда клиент просит Comic Sans | Коли клієнт просить Comic Sans | When the client asks for Comic Sans
+Когда отступ 23 пикселя, и ты не можешь спать | Коли відступ 23 пікселі, і ти не можеш спати | When the padding is 23 pixels and you cannot sleep
+Когда сдвинул блок на один пиксель и стало хорошо | Коли посунув блок на один піксель і стало добре | When you move it by one pixel and it is finally right
+Когда никто, кроме тебя, не видит, что криво | Коли ніхто, крім тебе, не бачить, що криво | When nobody but you sees that it is crooked
+Когда увидел плохой кернинг на вывеске | Коли побачив поганий кернінг на вивісці | When you see bad kerning on a street sign
+Когда в файле четыреста слоёв «Rectangle» | Коли у файлі чотириста шарів «Rectangle» | When the file has four hundred layers named "Rectangle"
+Когда открыл чужой файл в Figma | Коли відкрив чужий файл у Figma | When you open someone else's Figma file
+Когда кто-то отсоединил все компоненты | Коли хтось від'єднав усі компоненти | When someone detached all the components
+Когда Figma обновила интерфейс | Коли Figma оновила інтерфейс | When Figma changes its interface again
+Когда шрифт оказался платным, а сайт уже запущен | Коли шрифт виявився платним, а сайт уже запущено | When the font turns out to be paid and the site is live
+Когда вместо текста сдали «Lorem ipsum» | Коли замість тексту здали «Lorem ipsum» | When the site goes live with "Lorem ipsum"
+Когда текст от клиента в три раза длиннее, чем в макете | Коли текст від клієнта втричі довший, ніж у макеті | When the real text is three times longer than in the mockup
+Когда фото от клиента сняты на утюг | Коли фото від клієнта зняті на праску | When the client's photos look like they were taken with a toaster
+Когда «сделай быстренько, там на пять минут» | Коли «зроби швиденько, там на п'ять хвилин» | When "just a quick one, five minutes"
+Когда «нам нужен простой сайт, как Facebook» | Коли «нам потрібен простий сайт, як Facebook» | When "we need a simple website, like Facebook"
+Когда «заплатим опытом и портфолио» | Коли «заплатимо досвідом і портфоліо» | When "we will pay you in exposure"
+Когда «а можно ещё пару вариантов, бесплатно?» | Коли «а можна ще кілька варіантів, безкоштовно?» | When "can we get a few more options, for free?"
+Когда листаешь Dribbble и чувствуешь себя никем | Коли гортаєш Dribbble і почуваєшся ніким | When you scroll Dribbble and feel like nobody
+Когда сделал шедевр, а в портфолио нельзя, NDA | Коли зробив шедевр, а в портфоліо не можна, NDA | When you made a masterpiece and it is under NDA
+Когда разработчик перепутал все отступы | Коли розробник переплутав усі відступи | When the developer got every margin wrong
+Когда разработчик сказал «так сделать нельзя» | Коли розробник сказав «так зробити не можна» | When the developer says "that is impossible"
+Когда анимация красивая, а сайт грузится минуту | Коли анімація гарна, а сайт вантажиться хвилину | When the animation is beautiful and the site loads for a minute
+Когда проверил макет на телефоне, и всё съехало | Коли перевірив макет на телефоні, і все з'їхало | When you open it on a phone and everything is broken
+Когда тёмную тему попросили в последний день | Коли темну тему попросили в останній день | When they ask for dark mode on the last day
+Когда печать вышла совсем другого цвета | Коли друк вийшов зовсім іншого кольору | When the print comes out in a different color
+Когда тираж напечатали, и ты увидел опечатку | Коли тираж надрукували, і ти побачив помилку | When ten thousand copies are printed and you see the typo
+Когда бабушка думает, что ты рисуешь открытки | Коли бабуся думає, що ти малюєш листівки | When grandma thinks you draw postcards
+Когда попросили «просто нарисовать» логотип на дне рождения | Коли попросили «просто намалювати» логотип на дні народження | When they ask you to "just draw a logo" at a birthday party
+Когда показал макет, и в чате повисла тишина | Коли показав макет, і в чаті зависла тиша | When you share the mockup and the chat goes silent
+Когда арт-директор сказал «интересно» | Коли артдиректор сказав «цікаво» | When the art director says "interesting"
+Когда нейросеть нарисовала человеку семь пальцев | Коли нейромережа намалювала людині сім пальців | When the AI drew a person with seven fingers
+Когда заказчик сам всё сделал в Canva | Коли замовник сам усе зробив у Canva | When the client made it himself in Canva
+Когда опять градиент, опять фиолетовый | Коли знову градієнт, знову фіолетовий | When it is a purple gradient again

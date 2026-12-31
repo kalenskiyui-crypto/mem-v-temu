@@ -1,0 +1,40 @@
+Когда баланс не сходится на один цент | Коли баланс не сходиться на один цент | When the balance is off by one cent
+Когда баланс сошёлся с первого раза | Коли баланс зійшовся з першого разу | When the balance matches on the first try
+Когда отчёт сдавать завтра, а чеки в пакете | Коли звіт здавати завтра, а чеки в пакеті | When the report is due tomorrow and the receipts are in a bag
+Когда клиент принёс коробку мятых чеков за год | Коли клієнт приніс коробку зім'ятих чеків за рік | When the client brings a shoebox of receipts for the year
+Когда клиент нашёл «ещё одну фактуру» после сдачи | Коли клієнт знайшов «ще одну фактуру» після здачі | When the client finds one more invoice after the filing
+Когда налоговая прислала письмо | Коли податкова надіслала листа | When a letter from the tax office arrives
+Когда налоговая пришла в гости | Коли податкова прийшла в гості | When the tax inspector comes to visit
+Когда закон поменяли вчера, а действует он с позавчера | Коли закон змінили вчора, а діє він з позавчора | When the law changed yesterday and applies since last week
+Когда портал налоговой завис в последний день сдачи | Коли портал податкової завис в останній день здачі | When the tax portal crashes on the last day
+Когда кто-то записал кофе как «расходы на развитие» | Коли хтось записав каву як «витрати на розвиток» | When someone files coffee as "business development"
+Когда директор хочет списать яхту | Коли директор хоче списати яхту | When the director wants to write off a yacht
+Когда директор спросил «куда делись деньги?» | Коли директор спитав «куди поділися гроші?» | When the boss asks "where did the money go?"
+Когда «потрать, сколько нужно», а потом спросили зачем | Коли «витрать, скільки треба», а потім спитали навіщо | When "spend what you need" and then they ask why
+Когда зарплаты считаешь ты, и ты знаешь всё | Коли зарплати рахуєш ти, і ти знаєш усе | When you do payroll and you know everything
+Когда зарплату задержали, и все идут к тебе | Коли зарплату затримали, і всі йдуть до тебе | When salaries are late and everyone comes to you
+Когда Excel закрылся без сохранения | Коли Excel закрився без збереження | When Excel closes without saving
+Когда в таблице формула на три строки, и её писал не ты | Коли у таблиці формула на три рядки, і писав її не ти | When the formula is three lines long and you did not write it
+Когда нашёл в формуле число, вбитое руками | Коли знайшов у формулі число, вбите руками | When you find a hardcoded number inside the formula
+Когда циклическая ссылка в файле на сорок листов | Коли циклічне посилання у файлі на сорок аркушів | When there is a circular reference in a forty sheet file
+Когда перепутал нетто и брутто | Коли переплутав нетто і брутто | When you mix up net and gross
+Когда отправил перевод и увидел лишний ноль | Коли надіслав переказ і побачив зайвий нуль | When you send the transfer and notice an extra zero
+Когда перевод ушёл не тому | Коли переказ пішов не тому | When the money goes to the wrong person
+Когда банк заблокировал карту «для вашей безопасности» | Коли банк заблокував картку «для вашої безпеки» | When the bank blocks your card "for your safety"
+Когда банк в обед закрыт на обед | Коли банк в обід зачинений на обід | When the bank is closed for lunch at lunchtime
+Когда курс упал сразу после обмена | Коли курс упав одразу після обміну | When the rate drops right after you exchange
+Когда купил акции, и они сразу упали | Коли купив акції, і вони одразу впали | When you buy the stock and it drops
+Когда продал акции, и они сразу выросли | Коли продав акції, і вони одразу виросли | When you sell the stock and it goes up
+Когда друг советует криптовалюту | Коли друг радить криптовалюту | When a friend gives you crypto advice
+Когда открыл портфель и сразу закрыл | Коли відкрив портфель і одразу закрив | When you open your portfolio and close it right away
+Когда аудитор задал ещё один вопросик | Коли аудитор поставив ще одне запитання | When the auditor has just one more question
+Когда аудит нашёл то, что вы забыли спрятать | Коли аудит знайшов те, що ви забули прибрати | When the audit finds what you forgot to clean up
+Когда годовой отчёт открыли только на странице с картинкой | Коли річний звіт відкрили тільки на сторінці з картинкою | When they only look at the page with the picture
+Когда бюджет на год закончился в марте | Коли бюджет на рік закінчився в березні | When the yearly budget is gone in March
+Когда должник оплатил сам, без напоминания | Коли боржник заплатив сам, без нагадування | When someone pays the invoice without a reminder
+Когда должник ответил «оплата завтра» в сотый раз | Коли боржник відповів «оплата завтра» всоте | When "payment is coming tomorrow" for the hundredth time
+Когда все просят помочь с налогами, ты же бухгалтер | Коли усі просять допомогти з податками, ти ж бухгалтер | When everyone wants free tax help from you
+Когда калькулятор показал другой ответ на том же примере | Коли калькулятор показав іншу відповідь на тому самому прикладі | When the calculator gives a different answer the second time
+Когда дома ведёшь бюджет, и он тоже не сходится | Коли вдома ведеш бюджет, і він теж не сходиться | When you keep a home budget and it does not add up either
+Когда конец квартала, и ты живёшь на работе | Коли кінець кварталу, і ти живеш на роботі | When it is the end of the quarter and you live at the office
+Когда ввели новую обязательную систему для фактур | Коли запровадили нову обов'язкову систему для фактур | When a new mandatory invoicing system is introduced

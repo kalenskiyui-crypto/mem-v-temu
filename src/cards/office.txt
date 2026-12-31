@@ -1,0 +1,45 @@
+Когда расшарил не тот экран | Коли розшарив не той екран | When you shared the wrong screen
+Когда созвон мог быть одним сообщением | Коли созвон міг бути одним повідомленням | When the meeting could have been a message
+Когда на созвоне только ты с включённой камерой | Коли на созвоні тільки ти з увімкненою камерою | When you're the only one with the camera on
+Когда интернет пропал ровно на твоей презентации | Коли інтернет зник рівно на твоїй презентації | When the internet dies right at your presentation
+Когда сосед по коворкингу жуёт чипсы | Коли сусід по коворкінгу жує чипси | When the person next to you at coworking eats chips
+Когда созвон назначили на обед | Коли дзвінок призначили на обід | When they schedule the call at lunchtime
+Когда созвон назначили на пятницу, на шесть вечера | Коли дзвінок призначили на п'ятницю, на шосту вечора | When the meeting is on Friday at 6 p.m.
+Когда созвон ради того, чтобы назначить созвон | Коли дзвінок заради того, щоб призначити дзвінок | When it is a meeting to plan a meeting
+Когда говорил три минуты с выключенным микрофоном | Коли говорив три хвилини з вимкненим мікрофоном | When you talk for three minutes on mute
+Когда услышал своё имя на созвоне, а ты не слушал | Коли почув своє ім'я на дзвінку, а ти не слухав | When you hear your name on a call and you were not listening
+Когда сверху рубашка, снизу пижама, и просят встать | Коли зверху сорочка, знизу піжама, і просять встати | When shirt on top, pajamas below, and they ask you to stand up
+Когда за спиной прошла жена в полотенце | Коли за спиною пройшла дружина в рушнику | When someone walks behind you in a towel during the call
+Когда работаешь из дома, и кот решил выступить | Коли працюєш з дому, і кіт вирішив виступити | When you work from home and the cat joins the meeting
+Когда работаешь из дома и не помнишь, когда выходил | Коли працюєш з дому і не пам'ятаєш, коли виходив | When you work from home and forget the last time you went out
+Когда двигаешь мышкой, чтобы статус был зелёным | Коли рухаєш мишкою, щоб статус був зеленим | When you move the mouse to keep your status green
+Когда начальник прошёл мимо, и ты свернул окно | Коли начальник пройшов повз, і ти згорнув вікно | When the boss walks by and you minimize the window
+Когда начальник написал «зайди ко мне» и всё | Коли начальник написав «зайди до мене» і все | When the boss writes "come see me" and nothing else
+Когда начальник пишет в воскресенье вечером | Коли начальник пише в неділю ввечері | When the boss texts you on Sunday night
+Когда начальник сказал «мы тут одна семья» | Коли начальник сказав «ми тут одна родина» | When the boss says "we are a family here"
+Когда вместо премии дали кружку | Коли замість премії дали чашку | When you get a mug instead of a bonus
+Когда попросил повышение и получил ответственность | Коли попросив підвищення і отримав відповідальність | When you ask for a raise and get more responsibility
+Когда кто-то съел твой йогурт из общего холодильника | Коли хтось з'їв твій йогурт зі спільного холодильника | When someone eats your yogurt from the office fridge
+Когда коллега разогрел рыбу в микроволновке | Коли колега розігрів рибу в мікрохвильовці | When a coworker microwaves fish
+Когда в офисе война за кондиционер | Коли в офісі війна за кондиціонер | When the office is at war over the air conditioner
+Когда принтер зажевал единственный экземпляр | Коли принтер зажував єдиний примірник | When the printer eats the only copy
+Когда принтер печатает только тогда, когда не надо | Коли принтер друкує тільки тоді, коли не треба | When the printer only works when nobody needs it
+Когда коллега уволился, и его задачи теперь твои | Коли колега звільнився, і його завдання тепер твої | When a coworker quits and his tasks are now yours
+Когда коллега присвоил твою идею | Коли колега привласнив твою ідею | When a coworker takes credit for your idea
+Когда коллега написал «согласно моему прошлому письму» | Коли колега написав «згідно з моїм попереднім листом» | When the email starts with "as per my last email"
+Когда письмо без темы от директора | Коли лист без теми від директора | When you get an email from the CEO with no subject
+Когда отправил письмо и забыл вложение | Коли надіслав листа і забув вкладення | When you send the email without the attachment
+Когда отправил письмо с вложением, но не тем | Коли надіслав листа з вкладенням, але не тим | When you attach the wrong file
+Когда сто непрочитанных после одного выходного | Коли сто непрочитаних після одного вихідного | When you take one day off and have a hundred unread emails
+Когда первый день в отпуске, и звонит работа | Коли перший день у відпустці, і дзвонить робота | When it is your first vacation day and work calls
+Когда новенький работает лучше тебя | Коли новенький працює краще за тебе | When the new guy is better than you
+Когда новенького назначили твоим начальником | Коли новенького призначили твоїм начальником | When the new guy becomes your boss
+Когда обучаешь стажёра тому, чего сам не понимаешь | Коли навчаєш стажера того, чого сам не розумієш | When you teach the intern something you do not understand
+Когда тимбилдинг в субботу, и он «добровольный» | Коли тимбілдинг у суботу, і він «добровільний» | When team building is on Saturday and it is "optional"
+Когда на тимбилдинге надо падать назад с закрытыми глазами | Коли на тимбілдингу треба падати назад із заплющеними очима | When it is time for the trust fall
+Когда эйчар спросил, кем ты видишь себя через пять лет | Коли ейчар спитав, ким ти бачиш себе через п'ять років | When HR asks where you see yourself in five years
+Когда в резюме написал «английский свободный», и начали на английском | Коли у резюме написав «англійська вільна», і почали англійською | When your CV says "fluent" and they switch languages
+Когда «мы вам перезвоним» | Коли «ми вам передзвонимо» | When "we will call you back"
+Когда в понедельник в девять утра кто-то бодрый | Коли у понеділок о дев'ятій ранку хтось бадьорий | When someone is cheerful on Monday at 9 a.m.
+Когда в пятницу после обеда все делают вид, что работают | Коли у п'ятницю після обіду всі вдають, що працюють | When it is Friday afternoon and everyone pretends to work
+Когда ввёл в Excel одну цифру, и везде стало #ЗНАЧ! | Коли увів в Excel одну цифру, і скрізь стало #ЗНАЧ! | When you change one number in Excel and everything becomes #VALUE!

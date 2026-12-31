@@ -1,0 +1,40 @@
+Когда по чертежу всё сходится, а в жизни нет | Коли за кресленням усе сходиться, а в житті ні | When it fits on the drawing but not in real life
+Когда деталь не подходит на один миллиметр | Коли деталь не підходить на один міліметр | When the part is off by one millimeter
+Когда отмерил семь раз и всё равно отрезал не так | Коли відміряв сім разів і все одно відрізав не так | When you measure twice and still cut it wrong
+Когда после сборки остался один винтик | Коли після складання лишився один гвинтик | When one screw is left after assembly
+Когда после сборки остался не винтик, а целый узел | Коли після складання лишився не гвинтик, а цілий вузол | When a whole unit is left after assembly
+Когда держится на синей изоленте уже десять лет | Коли тримається на синій ізоленті вже десять років | When it has been held together by duct tape for ten years
+Когда ничего нет более постоянного, чем временное решение | Коли немає нічого постійнішого за тимчасове рішення | When the temporary fix is now permanent
+Когда включил, и пошёл дым | Коли увімкнув, і пішов дим | When you turn it on and smoke comes out
+Когда включил, и ничего не произошло | Коли увімкнув, і нічого не сталося | When you turn it on and nothing happens
+Когда перепутал плюс и минус | Коли переплутав плюс і мінус | When you mix up plus and minus
+Когда заказчик нарисовал дом мечты на салфетке | Коли замовник намалював будинок мрії на серветці | When the client draws his dream house on a napkin
+Когда заказчик хочет убрать несущую стену | Коли замовник хоче прибрати несучу стіну | When the client wants to remove a load bearing wall
+Когда архитектор придумал, а строить тебе | Коли архітектор вигадав, а будувати тобі | When the architect dreamed it and you have to build it
+Когда архитектор забыл про лестницу | Коли архітектор забув про сходи | When the architect forgot the stairs
+Когда строители сказали «и так сойдёт» | Коли будівельники сказали «і так зійде» | When the builders say "good enough"
+Когда увидел работу прошлого мастера и вздохнул | Коли побачив роботу попереднього майстра і зітхнув | When you see what the previous guy did and sigh
+Когда прораб сказал «на глаз ровно» | Коли виконроб сказав «на око рівно» | When the foreman says "looks level to me"
+Когда просверлил стену и попал в трубу | Коли просвердлив стіну і влучив у трубу | When you drill the wall and hit a pipe
+Когда просверлил стену и увидел соседа | Коли просвердлив стіну і побачив сусіда | When you drill the wall and see the neighbor
+Когда бетон уже едет, а опалубки нет | Коли бетон уже їде, а опалубки немає | When the concrete is on its way and nothing is ready
+Когда кран приехал, а поднимать нечего | Коли кран приїхав, а піднімати нічого | When the crane arrives and there is nothing to lift
+Когда материал привезли не тот, и уже поставили | Коли матеріал привезли не той, і вже поставили | When they delivered the wrong material and already installed it
+Когда экскаватор нашёл кабель, которого нет на плане | Коли екскаватор знайшов кабель, якого немає на плані | When the excavator finds a cable that is not on the plan
+Когда экскаватор копнул, и пропал интернет в районе | Коли екскаватор копнув, і зник інтернет у районі | When the excavator digs and the whole district loses internet
+Когда комиссия приехала раньше срока | Коли комісія приїхала раніше терміну | When the inspection arrives early
+Когда инспектор по безопасности смотрит, а ты без каски | Коли інспектор з безпеки дивиться, а ти без каски | When the safety inspector looks at you and you have no helmet
+Когда заставили подписать журнал по технике безопасности | Коли змусили підписати журнал з техніки безпеки | When you sign the safety log without reading
+Когда станок остановился в последние пять минут смены | Коли верстат зупинився в останні п'ять хвилин зміни | When the machine stops five minutes before the shift ends
+Когда станок заработал, когда его пнули | Коли верстат запрацював, коли його штовхнули | When the machine works after you kick it
+Когда станок сломался, а мастер в отпуске | Коли верстат зламався, а майстер у відпустці | When the machine breaks and the only expert is on vacation
+Когда робот на заводе работает лучше тебя и не жалуется | Коли робот на заводі працює краще за тебе і не скаржиться | When the factory robot is better than you and never complains
+Когда AutoCAD упал, а автосохранение было утром | Коли AutoCAD упав, а автозбереження було вранці | When AutoCAD crashes and the last save was in the morning
+Когда файл называется «чертёж_последний_исправленный_2» | Коли файл називається «креслення_останнє_виправлене_2» | When the file is called "drawing_last_fixed_2"
+Когда расчёт показал, что мост не должен стоять, а он стоит | Коли розрахунок показав, що міст не має стояти, а він стоїть | When your math says the bridge should fall and it stands
+Когда «мы так двадцать лет делаем» | Коли «ми так двадцять років робимо» | When "we have done it this way for twenty years"
+Когда пять человек смотрят, как один копает | Коли п'ятеро дивляться, як один копає | When five people watch one person dig
+Когда ремонт обещали закончить к лету, не сказали к какому | Коли ремонт обіцяли закінчити до літа, не сказали до якого | When the renovation ends in summer but nobody said which one
+Когда объясняешь начальству, почему вечный двигатель невозможен | Коли пояснюєш начальству, чому вічний двигун неможливий | When you explain to the boss why perpetual motion is impossible
+Когда инженер починил всё одним ударом | Коли інженер полагодив усе одним ударом | When the engineer fixes it with a single hit
+Когда разобрал из любопытства, а собрать не смог | Коли розібрав із цікавості, а зібрати не зміг | When you take it apart out of curiosity and cannot put it back

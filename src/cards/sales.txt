@@ -1,0 +1,40 @@
+Когда клиент сказал «я подумаю» | Коли клієнт сказав «я подумаю» | When the customer says "I'll think about it"
+Когда клиент сказал «дорого», даже не услышав цену | Коли клієнт сказав «дорого», навіть не почувши ціни | When the customer says "too expensive" before hearing the price
+Когда клиент сказал «в интернете дешевле» | Коли клієнт сказав «в інтернеті дешевше» | When the customer says "it is cheaper online"
+Когда клиент три часа выбирал и ушёл | Коли клієнт три години обирав і пішов | When the customer spends three hours and buys nothing
+Когда клиент пришёл за пять минут до закрытия | Коли клієнт прийшов за п'ять хвилин до закриття | When a customer walks in five minutes before closing
+Когда клиент требует позвать менеджера, а ты и есть менеджер | Коли клієнт вимагає покликати менеджера, а ти і є менеджер | When they want the manager and you are the manager
+Когда клиент не нажал кнопку включения | Коли клієнт не натиснув кнопку ввімкнення | When the customer never pressed the power button
+Когда клиент кричит, а ты улыбаешься голосом | Коли клієнт кричить, а ти усміхаєшся голосом | When the customer screams and you keep smiling with your voice
+Когда клиент написал капслоком | Коли клієнт написав капслоком | When the customer WRITES LIKE THIS
+Когда клиент поставил одну звезду за погоду | Коли клієнт поставив одну зірку за погоду | When you get one star because of the weather
+Когда клиент поставил одну звезду и написал «всё отлично» | Коли клієнт поставив одну зірку і написав «все чудово» | When one star and the review says "everything was great"
+Когда клиент просит скидку, потому что он постоянный, второй раз | Коли клієнт просить знижку, бо він постійний, удруге | When he wants a loyalty discount on his second visit
+Когда клиент просит вернуть товар, купленный в 2009 году | Коли клієнт просить повернути товар, куплений у 2009 році | When they want to return something bought in 2009
+Когда «клиент всегда прав», и вот он такой | Коли «клієнт завжди має рацію», і ось він такий | When "the customer is always right" and then this one comes
+Когда не пробивается товар, и он шутит «значит, бесплатно» | Коли не пробивається товар, і він жартує «значить, безкоштовно» | When it does not scan and they say "must be free then"
+Когда очередь смотрит на тебя, а касса зависла | Коли черга дивиться на тебе, а каса зависла | When the line is watching and the register freezes
+Когда план продаж подняли в два раза | Коли план продажів підняли вдвічі | When they double the sales target
+Когда до конца месяца день, а до плана половина | Коли до кінця місяця день, а до плану половина | When one day left in the month and half the target to go
+Когда закрыл самую большую сделку в году | Коли закрив найбільшу угоду в році | When you close the biggest deal of the year
+Когда сделка сорвалась в последнюю минуту | Коли угода зірвалася в останню хвилину | When the deal falls apart at the last minute
+Когда клиент подписал договор, и ты пляшешь в туалете | Коли клієнт підписав договір, і ти танцюєш у туалеті | When the client signs and you dance in the bathroom
+Когда позвонил холодному клиенту, а он твой одноклассник | Коли подзвонив холодному клієнту, а він твій однокласник | When you cold call someone and it is your old classmate
+Когда холодный звонок, и сразу бросили трубку | Коли холодний дзвінок, і одразу кинули слухавку | When you say "hello" and they hang up
+Когда скрипт продаж закончился, а разговор нет | Коли скрипт продажів закінчився, а розмова ні | When the sales script ends but the call does not
+Когда пообещал клиенту то, чего продукт не умеет | Коли пообіцяв клієнту те, чого продукт не вміє | When you promise a feature that does not exist
+Когда на демонстрации продукта всё сломалось | Коли на демонстрації продукту все зламалося | When the product breaks during the demo
+Когда конкурент переманил клиента блокнотом и ручкой | Коли конкурент переманив клієнта блокнотом і ручкою | When a competitor wins the client with a free pen
+Когда начальник слушает твой звонок | Коли начальник слухає твій дзвінок | When the boss is listening to your call
+Когда CRM попросила заполнить сорок обязательных полей | Коли CRM попросила заповнити сорок обов'язкових полів | When the CRM wants forty required fields
+Когда чат-бот ответил клиенту хуже, чем ты | Коли чат-бот відповів клієнту гірше, ніж ти | When the chatbot answers worse than you do
+Когда десятый раз за день объясняешь одно и то же | Коли вдесяте за день пояснюєш одне й те саме | When you explain the same thing for the tenth time today
+Когда «вы пробовали выключить и включить?», и помогло | Коли «ви пробували вимкнути й увімкнути?», і допомогло | When "did you try turning it off and on?" and it works
+Когда музыка на удержании играет сорок минут | Коли музика на утриманні грає сорок хвилин | When the hold music plays for forty minutes
+Когда сказал «всего доброго» и забыл положить трубку | Коли сказав «на все добре» і забув покласти слухавку | When you say goodbye and forget to hang up
+Когда дома ответил на звонок «компания, слушаю вас» | Коли удома відповів на дзвінок «компанія, слухаю вас» | When you answer your own phone with the company greeting
+Когда клиент написал «СРОЧНО» и пропал на неделю | Коли клієнт написав «ТЕРМІНОВО» і зник на тиждень | When they write "URGENT" and vanish for a week
+Когда клиент хочет поговорить с живым человеком, а ты живой | Коли клієнт хоче поговорити з живою людиною, а ти жива людина | When they demand a real human and you are one
+Когда чёрная пятница, и двери вот-вот откроются | Коли чорна п'ятниця, і двері ось-ось відчиняться | When it is Black Friday and the doors are about to open
+Когда мама стала твоим первым покупателем | Коли мама стала твоїм першим покупцем | When your first customer is your mom
+Когда премию сожрали штрафы | Коли премію з'їли штрафи | When the penalties eat your whole commission

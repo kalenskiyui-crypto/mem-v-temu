@@ -1,0 +1,40 @@
+Когда груз «уже почти приехал» третий день | Коли вантаж «вже майже приїхав» третій день | When the cargo has been "almost there" for three days
+Когда водитель не берёт трубку | Коли водій не бере слухавку | When the driver does not pick up
+Когда водитель приехал не в тот город | Коли водій приїхав не в те місто | When the driver arrives in the wrong city
+Когда водитель приехал не в ту страну | Коли водій приїхав не в ту країну | When the driver arrives in the wrong country
+Когда водитель прислал фото вместо объяснений | Коли водій надіслав фото замість пояснень | When the driver sends a photo instead of an explanation
+Когда навигатор повёл фуру под низкий мост | Коли навігатор повів фуру під низький міст | When the GPS sends the truck under a low bridge
+Когда фура застряла в деревне на повороте | Коли фура застрягла в селі на повороті | When the truck is stuck on a village corner
+Когда на границе очередь двадцать километров | Коли на кордоні черга двадцять кілометрів | When the border queue is twenty kilometers long
+Когда на таможне попросили ещё одну бумажку | Коли на митниці попросили ще один папірець | When customs asks for one more document
+Когда в документах перепутали одну цифру | Коли у документах переплутали одну цифру | When there is one wrong digit in the papers
+Когда таможенник сказал «откройте всё» | Коли митник сказав «відкрийте все» | When the customs officer says "open everything"
+Когда загрузка в восемь утра, а склад открывается в десять | Коли завантаження о восьмій ранку, а склад відкривається о десятій | When loading is at 8 and the warehouse opens at 10
+Когда на складе сказали «ждите» | Коли на складі сказали «чекайте» | When the warehouse says "please wait"
+Когда погрузчик проткнул именно ту коробку | Коли навантажувач проткнув саме ту коробку | When the forklift goes right through that box
+Когда на коробке «хрупкое», и её бросают | Коли на коробці «крихке», і її кидають | When it says "fragile" and they throw it
+Когда паллета упала в замедленной съёмке | Коли палета впала, як у сповільненій зйомці | When the pallet falls in slow motion
+Когда в накладной сто коробок, а приехало девяносто девять | Коли у накладній сто коробок, а приїхало дев'яносто дев'ять | When the papers say a hundred boxes and there are ninety nine
+Когда инвентаризация не сошлась на один болт | Коли інвентаризація не зійшлася на один болт | When the inventory is off by one bolt
+Когда инвентаризация в ночь на первое января | Коли інвентаризація в ніч на перше січня | When the inventory count is on New Year's Eve
+Когда клиент требует доставку вчера | Коли клієнт вимагає доставку на вчора | When the client wants it delivered yesterday
+Когда клиент дал адрес «там за магазином направо» | Коли клієнт дав адресу «там за магазином направо» | When the address is "behind the shop, on the right"
+Когда клиента нет дома, хотя он сам назначил время | Коли клієнта немає вдома, хоча він сам призначив час | When nobody is home at the time they picked
+Когда курьер написал «я у вас», а его нет | Коли кур'єр написав «я у вас», а його немає | When the courier writes "I am here" and he is not
+Когда курьер оставил посылку соседу, а сосед уехал | Коли кур'єр лишив посилку сусідові, а сусід поїхав | When the parcel is with a neighbor who went on vacation
+Когда статус «в пути» с прошлого месяца | Коли статус «у дорозі» з минулого місяця | When the status is "in transit" since last month
+Когда посылка прилетела через четыре страны в соседний район | Коли посилка прилетіла через чотири країни в сусідній район | When the parcel crosses four countries to reach the next street
+Когда корабль застрял в канале, и мир остановился | Коли корабель застряг у каналі, і світ зупинився | When one ship blocks the canal and the world stops
+Когда контейнер стоит в порту и платит за это больше, чем ты за квартиру | Коли контейнер стоїть у порту і платить за це більше, ніж ти за квартиру | When the container pays more rent in the port than you do
+Когда ставка на перевозку выросла, пока ты писал письмо | Коли ставка на перевезення зросла, поки ти писав листа | When the freight rate goes up while you type the email
+Когда топливо снова подорожало | Коли пальне знову подорожчало | When fuel prices go up again
+Когда водитель взял тёщу «по дороге» | Коли водій узяв тещу «по дорозі» | When the driver takes his mother in law along
+Когда тахограф сказал «спать», а до дома двадцать километров | Коли тахограф сказав «спати», а до дому двадцять кілометрів | When the tachograph says "rest" and home is twenty kilometers away
+Когда холодильник в фуре сломался, а там мороженое | Коли холодильник у фурі зламався, а там морозиво | When the fridge truck breaks down and it is full of ice cream
+Когда обратного груза нет, и едешь пустым | Коли зворотного вантажу немає, і їдеш порожнім | When there is no return load and you drive back empty
+Когда диспетчер ведёт пять звонков одновременно | Коли диспетчер веде п'ять дзвінків одночасно | When the dispatcher handles five calls at once
+Когда в пятницу вечером звонит водитель: «есть проблема» | Коли у п'ятницю ввечері дзвонить водій: «є проблема» | When the driver calls on Friday night: "we have a problem"
+Когда весь план сломал один снегопад | Коли увесь план зламав один снігопад | When one snowfall destroys the whole schedule
+Когда перед праздниками всем всё нужно срочно | Коли перед святами всім усе потрібно терміново | When everyone needs everything before the holidays
+Когда система легла, и достали бумажный журнал | Коли система лягла, і дістали паперовий журнал | When the system is down and the paper logbook comes out
+Когда всё приехало вовремя, и никто не поверил | Коли усе приїхало вчасно, і ніхто не повірив | When everything arrives on time and nobody believes it

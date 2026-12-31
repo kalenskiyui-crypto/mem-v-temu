@@ -1,0 +1,40 @@
+Когда эксперимент получился, но повторить не можешь | Коли експеримент вийшов, але повторити не можеш | When the experiment works once and never again
+Когда эксперимент не получился в девяностый раз | Коли експеримент не вийшов удев'яносте | When the experiment fails for the ninetieth time
+Когда три года исследовал и доказал, что вода мокрая | Коли три роки досліджував і довів, що вода мокра | When after three years you prove that water is wet
+Когда гипотеза красивая, а данные против | Коли гіпотеза гарна, а дані проти | When the theory is beautiful and the data says no
+Когда один график спас всю статью | Коли один графік урятував усю статтю | When one chart saves the whole paper
+Когда рецензент номер два опять недоволен | Коли рецензент номер два знову незадоволений | When reviewer number two is unhappy again
+Когда статью отклонили через пять минут после отправки | Коли статтю відхилили через п'ять хвилин після надсилання | When the paper is rejected five minutes after you submit
+Когда твою статью процитировали. Ты сам | Коли твою статтю процитували. Ти сам | When your paper finally gets a citation, from you
+Когда кто-то опубликовал твоё открытие на неделю раньше | Коли хтось опублікував твоє відкриття на тиждень раніше | When someone publishes your discovery a week earlier
+Когда в списке авторов ты девятнадцатый | Коли у списку авторів ти дев'ятнадцятий | When you are author number nineteen
+Когда грант не дали | Коли грант не дали | When the grant is rejected
+Когда грант дали, и теперь надо всё это делать | Коли грант дали, і тепер треба все це робити | When you get the grant and now you actually have to do it
+Когда на конференции задали «не вопрос, а комментарий» | Коли на конференції поставили «не питання, а коментар» | When "this is more of a comment than a question"
+Когда на конференции уснул в первом ряду | Коли на конференції заснув у першому ряду | When you fall asleep in the front row at a conference
+Когда на докладе в зале три человека, и двое ждут следующего | Коли на доповіді в залі троє, і двоє чекають наступного | When three people attend your talk and two are waiting for the next one
+Когда объясняешь бабушке, что ты исследуешь | Коли пояснюєш бабусі, що ти досліджуєш | When you explain your research to grandma
+Когда родственник спорит с тобой, потому что смотрел видео | Коли родич сперечається з тобою, бо дивився відео | When a relative argues with you because he saw a video
+Когда перепутал пробирки | Коли переплутав пробірки | When you mix up the test tubes
+Когда в лаборатории что-то начало светиться | Коли у лабораторії щось почало світитися | When something in the lab starts to glow
+Когда в лаборатории запахло тем, чем не должно | Коли у лабораторії запахло тим, чим не мало б | When the lab smells like something it should not
+Когда образец вырос, и он на тебя смотрит | Коли зразок виріс, і він на тебе дивиться | When the sample has grown and it looks at you
+Когда лабораторная мышь оказалась умнее | Коли лабораторна миша виявилася розумнішою | When the lab mouse is smarter than you
+Когда кто-то съел обед из холодильника для образцов | Коли хтось з'їв обід із холодильника для зразків | When someone eats lunch from the sample fridge
+Когда центрифуга начала ходить по столу | Коли центрифуга почала ходити по столу | When the centrifuge starts walking across the table
+Когда смешал два вещества, просто чтобы посмотреть | Коли змішав дві речовини, просто щоб подивитися | When you mix two things just to see what happens
+Когда случайно открыл новый элемент | Коли випадково відкрив новий елемент | When you discover a new element by accident
+Когда прибор за миллион сломался от одного нажатия | Коли прилад за мільйон зламався від одного натискання | When the million dollar device breaks with one click
+Когда телескоп навёл, и пришли тучи | Коли телескоп навів, і прийшли хмари | When you aim the telescope and the clouds come
+Когда получил сигнал из космоса, а это микроволновка | Коли отримав сигнал із космосу, а це мікрохвильовка | When the signal from space turns out to be a microwave
+Когда Плутон опять не планета | Коли Плутон знову не планета | When Pluto is still not a planet
+Когда в расчётах получилось минус три человека | Коли у розрахунках вийшло мінус три людини | When your calculation gives minus three people
+Когда перепутал метры с футами, а ракета уже летит | Коли переплутав метри з футами, а ракета вже летить | When you mix up meters and feet and the rocket is in the air
+Когда забыл поделить на два на первой странице | Коли забув поділити на два на першій сторінці | When you forgot to divide by two on page one
+Когда корреляция есть, а смысла нет | Коли кореляція є, а сенсу немає | When there is a correlation but no sense
+Когда выборка в исследовании: ты и твой друг | Коли вибірка в дослідженні: ти і твій друг | When the sample size is you and your friend
+Когда журналисты написали «учёные доказали», а ты не доказывал | Коли журналісти написали «вчені довели», а ти не доводив | When the news says "scientists prove" and you did not
+Когда спросили, когда уже будет лекарство от всего | Коли спитали, коли вже будуть ліки від усього | When they ask when you will finally cure everything
+Когда докторскую пишешь дольше, чем Рим строили | Коли докторську пишеш довше, ніж Рим будували | When your thesis takes longer than building Rome
+Когда нейросеть нашла закономерность в твоих носках | Коли нейромережа знайшла закономірність у твоїх шкарпетках | When the AI finds a pattern in your socks
+Когда учёные клонировали тебя, и клон опоздал | Коли вчені клонували тебе, і клон запізнився | When they clone you and the clone is late too

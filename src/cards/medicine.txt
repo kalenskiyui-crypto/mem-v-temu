@@ -1,0 +1,40 @@
+Когда пациент сам поставил себе диагноз в интернете | Коли пацієнт сам поставив собі діагноз в інтернеті | When the patient already diagnosed himself online
+Когда пациент сказал «болит вот тут, и тут, и везде» | Коли пацієнт сказав «болить отут, і тут, і скрізь» | When the patient says it hurts here, and here, and everywhere
+Когда пациент сказал «я не пью», а медсестра засмеялась | Коли пацієнт сказав «я не п'ю», а медсестра засміялася | When the patient says "I don't drink" and the nurse laughs
+Когда пациент пришёл через десять лет после первых симптомов | Коли пацієнт прийшов через десять років після перших симптомів | When the patient waited ten years to come in
+Когда пациент лечился подорожником | Коли пацієнт лікувався подорожником | When the patient tried to cure it with herbs
+Когда пациенту стало лучше прямо в очереди | Коли пацієнтові стало краще прямо в черзі | When the patient gets better in the waiting room
+Когда пациент здоров, но просит больничный | Коли пацієнт здоровий, але просить лікарняний | When the patient is healthy but wants a sick note
+Когда пациент боится укола больше, чем болезни | Коли пацієнт боїться уколу більше, ніж хвороби | When the patient fears the needle more than the disease
+Когда «мне только спросить» | Коли «мені тільки запитати» | When "I just have a quick question" and jumps the queue
+Когда в очереди выясняют, кто за кем | Коли у черзі з'ясовують, хто за ким | When the waiting room argues about who is next
+Когда никто не может прочитать твой почерк | Коли ніхто не може прочитати твій почерк | When nobody can read your handwriting
+Когда ты сам не можешь прочитать свой почерк | Коли ти сам не можеш прочитати свій почерк | When you cannot read your own handwriting
+Когда врач сказал «интересный случай» и позвал студентов | Коли лікар сказав «цікавий випадок» і покликав студентів | When the doctor says "interesting case" and calls the students
+Когда врач сказал «ой» | Коли лікар сказав «ой» | When the doctor says "oops"
+Когда врач долго молчит и смотрит в экран | Коли лікар довго мовчить і дивиться в екран | When the doctor stares at the screen in silence
+Когда врач сам кашляет громче тебя | Коли лікар сам кашляє голосніше за тебе | When the doctor coughs louder than you
+Когда хирург включил музыку и попросил погромче | Коли хірург увімкнув музику і попросив гучніше | When the surgeon turns on music and asks for more volume
+Когда после операции не хватает одного зажима | Коли після операції бракує одного затискача | When the operation is over and one clamp is missing
+Когда медсестра с пятой попытки не нашла вену | Коли медсестра з п'ятої спроби не знайшла вену | When the nurse cannot find the vein for the fifth time
+Когда стоматолог задаёт вопросы, пока руки у тебя во рту | Коли стоматолог ставить запитання, поки руки в тебе в роті | When the dentist asks questions with his hands in your mouth
+Когда стоматолог спросил, пользуешься ли ты нитью | Коли стоматолог спитав, чи користуєшся ти ниткою | When the dentist asks if you floss
+Когда анестезия ещё не прошла, и ты всем звонишь | Коли анестезія ще не минула, і ти всім дзвониш | When the anesthesia is still working and you call everyone
+Когда анестезия подействовала не туда | Коли анестезія подіяла не туди | When the anesthesia works on the wrong part
+Когда сутки на дежурстве, и поступил ещё один | Коли доба на чергуванні, і надійшов ще один | When you are 24 hours into the shift and one more arrives
+Когда сказал «какая спокойная смена» | Коли сказав «яка спокійна зміна» | When you say "what a quiet shift"
+Когда уснул стоя между двумя палатами | Коли заснув стоячи між двома палатами | When you fall asleep standing between two rooms
+Когда обед врача длится сорок секунд | Коли обід лікаря триває сорок секунд | When a doctor's lunch lasts forty seconds
+Когда история болезни толще, чем «Война и мир» | Коли історія хвороби товща, ніж «Війна і мир» | When the medical file is thicker than a novel
+Когда бумаг заполняешь больше, чем лечишь | Коли паперів заповнюєш більше, ніж лікуєш | When you fill in more papers than you treat patients
+Когда компьютерная система повисла, а очередь на улице | Коли комп'ютерна система зависла, а черга на вулиці | When the system freezes and the queue is out the door
+Когда на празднике все показывают тебе свои болячки | Коли на святі всі показують тобі свої болячки | When at the party everyone shows you what hurts
+Когда в самолёте спросили, есть ли на борту врач | Коли у літаку спитали, чи є на борту лікар | When "is there a doctor on board?"
+Когда спросили, есть ли врач, а ты ветеринар | Коли спитали, чи є лікар, а ти ветеринар | When they ask for a doctor and you are a vet
+Когда пациент ветеринара укусил ветеринара | Коли пацієнт ветеринара вкусив ветеринара | When the vet gets bitten by the patient
+Когда в аптеке назвали цену | Коли в аптеці назвали ціну | When the pharmacist tells you the price
+Когда в аптеке громко спросили «от чего вам?» | Коли в аптеці голосно спитали «від чого вам?» | When the pharmacist loudly asks what it is for
+Когда фитнес-браслет решил, что ты умер | Коли фітнес-браслет вирішив, що ти помер | When your smartwatch thinks you are dead
+Когда интерн впервые остался один | Коли інтерн уперше лишився сам | When the intern is alone for the first time
+Когда студент-медик нашёл у себя все болезни из учебника | Коли студент-медик знайшов у себе всі хвороби з підручника | When the medical student has every disease from the book
+Когда больному стало хорошо, и врачу тоже | Коли хворому стало добре, і лікарю теж | When the patient feels great and so does the doctor
